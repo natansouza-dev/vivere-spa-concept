@@ -39,6 +39,7 @@
     }
     const chosen = $("[data-chosen]");
     if (chosen) {
+      $("[data-add]").textContent = list.length ? "Adicionar outro serviço" : "Adicionar um serviço";
       $("[data-empty]").hidden = !!list.length;
       chosen.replaceChildren(...list.map((s) => {
         const li = document.createElement("li");
@@ -244,6 +245,19 @@
     const err = $("#name-err");
     form.elements.name.setAttribute("aria-describedby", "name-err");
     form.elements.name.addEventListener("input", () => { err.hidden = true; });
+    // Keep what was typed while the visitor goes to another page to add a service.
+    const DRAFT = "vivere:draft";
+    try {
+      Object.entries(JSON.parse(sessionStorage.getItem(DRAFT)) ?? {}).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+    } catch { /* no draft */ }
+    const keepDraft = () => {
+      try { sessionStorage.setItem(DRAFT, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch { /* private mode */ }
+    };
+    form.addEventListener("input", keepDraft);
+    const picker = $(".picker");
+    $("[data-add]").addEventListener("click", () => picker.showModal());
+    $("[data-picker-close]").addEventListener("click", () => picker.close());
+    picker.addEventListener("click", (e) => { if (e.target === picker) picker.close(); });
     const dayNote = $("#day-note");
     const closedDay = () => {
       const v = form.elements.day.value;

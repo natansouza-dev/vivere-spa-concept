@@ -308,10 +308,17 @@ page({
     <div class="order-photo">${img({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "50% 72%" }, { eager: true, width: "(max-width:1040px) 100vw, 480px" })}</div>
     <h2>Serviços escolhidos</h2>
     <ul class="chosen" data-chosen tabindex="-1"></ul>
-    <p class="empty" data-empty>Nenhum serviço ainda. Escolha uma área ou conte o que quer na mensagem.</p>
-    <nav class="areas" aria-label="Adicionar serviços">${services.map((s) => `<a href="${s.slug}.html">${s.menu ?? s.title}</a>`).join("")}</nav>
+    <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
+    <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
     <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
   </section>
-</form>`,
+</form>
+<dialog class="picker" aria-labelledby="picker-title">
+  <h2 id="picker-title">Qual serviço você quer adicionar?</h2>
+  <nav aria-label="Áreas">
+    ${services.map((s) => `<a href="${s.slug}.html"><span class="oval">${img({ ...s.image, alt: "" }, { width: "200px" })}</span><b>${s.title}</b></a>`).join("\n    ")}
+  </nav>
+  <button class="picker-close" type="button" data-picker-close>Fechar</button>
+</dialog>`,
 });
 console.log("Built", services.length + 3, "pages");

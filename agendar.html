@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=29d574cc">
-<script src="assets/script.js?v=a6f8e9f7" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=13a821dc">
+<script src="assets/script.js?v=d1f38493" defer></script>
 </head>
 <body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -53,11 +53,22 @@
     <div class="order-photo"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="(max-width:1040px) 100vw, 480px" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:50% 72%" fetchpriority="high" decoding="async"></div>
     <h2>Serviços escolhidos</h2>
     <ul class="chosen" data-chosen tabindex="-1"></ul>
-    <p class="empty" data-empty>Nenhum serviço ainda. Escolha uma área ou conte o que quer na mensagem.</p>
-    <nav class="areas" aria-label="Adicionar serviços"><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a></nav>
+    <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
+    <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
     <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
   </section>
 </form>
+<dialog class="picker" aria-labelledby="picker-title">
+  <h2 id="picker-title">Qual serviço você quer adicionar?</h2>
+  <nav aria-label="Áreas">
+    <a href="cabelo.html"><span class="oval"><img src="assets/img/cabelo-ruivo-ondas-640.webp" srcset="assets/img/cabelo-ruivo-ondas-640.webp 640w, assets/img/cabelo-ruivo-ondas.webp 1160w" sizes="200px" width="1160" height="1421" alt="" style="object-position:56% 50%" loading="lazy" decoding="async"></span><b>Cabelo</b></a>
+    <a href="unhas.html"><span class="oval"><img src="assets/img/unhas-vinho-640.webp" srcset="assets/img/unhas-vinho-640.webp 640w, assets/img/unhas-vinho.webp 1280w" sizes="200px" width="1280" height="1616" alt="" style="object-position:70% 50%" loading="lazy" decoding="async"></span><b>Unhas</b></a>
+    <a href="olhar.html"><span class="oval"><img src="assets/img/maquiagem-perfil-640.webp" srcset="assets/img/maquiagem-perfil-640.webp 640w, assets/img/maquiagem-perfil.webp 1106w" sizes="200px" width="1106" height="1450" alt="" style="object-position:52% 50%" loading="lazy" decoding="async"></span><b>Olhar e maquiagem</b></a>
+    <a href="depilacao.html"><span class="oval"><img src="assets/img/orquidea-640.webp" srcset="assets/img/orquidea-640.webp 640w, assets/img/orquidea.webp 620w" sizes="200px" width="620" height="1136" alt="" loading="lazy" decoding="async"></span><b>Depilação</b></a>
+    <a href="estetica.html"><span class="oval"><img src="assets/img/lavatorio-cuidado-640.webp" srcset="assets/img/lavatorio-cuidado-640.webp 640w, assets/img/lavatorio-cuidado.webp 1152w" sizes="200px" width="1152" height="2048" alt="" loading="lazy" decoding="async"></span><b>Estética e massagem</b></a>
+  </nav>
+  <button class="picker-close" type="button" data-picker-close>Fechar</button>
+</dialog>
 </main>
 <footer class="foot">
   <div class="foot-grid">
