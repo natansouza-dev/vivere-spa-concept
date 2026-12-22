@@ -4,7 +4,7 @@
   const WHATSAPP = "5567992441397";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const money = (v) => `R$ ${v.toLocaleString("pt-BR")}`;
+  const money = (v) => `R$\u00a0${v.toLocaleString("pt-BR")}`;
 
   /* Selection: kept in localStorage so it survives navigation between pages. */
   let memory = [];
@@ -28,6 +28,9 @@
   function render() {
     const list = load();
     $$(".svc").forEach((b) => b.setAttribute("aria-pressed", list.some((s) => s.id === b.dataset.id)));
+    // The page mirror glows a little brighter with each service chosen here.
+    const here = $$(".svc[aria-pressed=true]").length;
+    document.body.style.setProperty("--lit", Math.min(here, 5));
     const tray = $(".tray");
     if (tray) {
       tray.hidden = !list.length;
@@ -92,6 +95,29 @@
       if (en.isIntersecting) { en.target.classList.add("on"); io.unobserve(en.target); }
     }), { threshold: 0.2 });
     mirrors.forEach((m) => { m.classList.add("off"); io.observe(m); });
+  }
+
+  /* Service panels: hover or keyboard focus opens one at a time. */
+  const panels = $$(".panels > li");
+  panels.forEach((li) => {
+    const open = () => panels.forEach((x) => x.classList.toggle("open", x === li));
+    li.addEventListener("pointerenter", open);
+    li.addEventListener("focusin", open);
+  });
+
+  /* Hero light follows the pointer. */
+  const hero = $(".hero");
+  if (hero && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    let frame = 0;
+    hero.addEventListener("pointermove", (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+    });
   }
 
   /* Booking form */

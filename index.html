@@ -19,10 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="assets/script.js" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=40d31b38">
+<script src="assets/script.js?v=003b2b0f" defer></script>
 </head>
-<body class="p-index" data-page="index">
+<body class="p-index l-index" data-page="index">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="top">
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
@@ -42,44 +42,49 @@
     </div>
   </div>
   <div class="stands">
-    <a class="stand s3" href="estetica.html"><span class="mirror "><span class="glass"><img src="assets/img/lavatorio.webp" width="1117" height="898" alt="Poltrona clara com a luz do sol entrando pela cortina do spa" style="object-position:20% 50%" fetchpriority="high" decoding="async"></span></span><span class="plinth">Estética</span></a>
-    <a class="stand s2" href="unhas.html"><span class="mirror "><span class="glass"><img src="assets/img/unhas-vinho.webp" width="900" height="1482" alt="Mão com unhas esmaltadas em tom vinho e anéis dourados" fetchpriority="high" decoding="async"></span></span><span class="plinth">Unhas</span></a>
-    <a class="stand s1" href="cabelo.html"><span class="mirror "><span class="glass"><img src="assets/img/penteado-semi-preso.webp" width="808" height="1207" alt="Penteado semi preso em cabelo com mechas loiras e ondas" fetchpriority="high" decoding="async"></span></span><span class="plinth">Cabelo</span></a>
+    <a class="stand s2" href="unhas.html"><span class="mirror "><span class="glass"><img src="assets/img/unhas-vinho.webp" width="900" height="1482" alt="Mão com unhas esmaltadas em tom vinho e anéis dourados" fetchpriority="high" decoding="async"></span><span class="label">Unhas</span></span></a>
+    <a class="stand s1" href="cabelo.html"><span class="mirror "><span class="glass"><img src="assets/img/penteado-semi-preso.webp" width="808" height="1207" alt="Penteado semi preso em cabelo com mechas loiras e ondas" fetchpriority="high" decoding="async"></span><span class="label">Cabelo</span></span></a>
+    <a class="stand s3" href="estetica.html"><span class="mirror "><span class="glass"><img src="assets/img/lavatorio.webp" width="1117" height="898" alt="Poltrona clara com a luz do sol entrando pela cortina do spa" style="object-position:20% 50%" fetchpriority="high" decoding="async"></span><span class="label">Estética</span></span></a>
   </div>
 </section>
 
-<section class="index" id="servicos">
+<section class="gallery" id="servicos">
   <h2>Serviços e preços</h2>
-  <ul>
-    <li><a class="row l-cabelo" href="cabelo.html">
-      <span class="mirror "><span class="glass"><img src="assets/img/penteado-semi-preso.webp" width="808" height="1207" alt="Penteado semi preso em cabelo com mechas loiras e ondas" loading="lazy" decoding="async"></span></span>
-      <span class="row-name">Cabelo</span>
-      <span class="row-sum">Cortes, tratamentos, coloração e finalização.</span>
-      <span class="row-price">a partir de <b>R$ 40</b></span>
+  <ul class="panels">
+    <li class="l-cabelo open"><a class="panel" href="cabelo.html">
+      <img src="assets/img/penteado-semi-preso.webp" width="808" height="1207" alt="Penteado semi preso em cabelo com mechas loiras e ondas" loading="lazy" decoding="async">
+      <span class="panel-copy">
+        <span class="panel-name">Cabelo</span>
+        <span class="panel-more"><span>Corte, cor, tratamentos e penteados</span><b>Ver preços</b></span>
+      </span>
     </a></li>
-    <li><a class="row l-unhas" href="unhas.html">
-      <span class="mirror "><span class="glass"><img src="assets/img/unhas-vinho.webp" width="900" height="1482" alt="Mão com unhas esmaltadas em tom vinho e anéis dourados" loading="lazy" decoding="async"></span></span>
-      <span class="row-name">Unhas</span>
-      <span class="row-sum">Cuidados e beleza para mãos e pés.</span>
-      <span class="row-price">a partir de <b>R$ 10</b></span>
+    <li class="l-unhas"><a class="panel" href="unhas.html">
+      <img src="assets/img/unhas-vinho.webp" width="900" height="1482" alt="Mão com unhas esmaltadas em tom vinho e anéis dourados" loading="lazy" decoding="async">
+      <span class="panel-copy">
+        <span class="panel-name">Unhas</span>
+        <span class="panel-more"><span>Manicure, pedicure, gel e spa dos pés</span><b>Ver preços</b></span>
+      </span>
     </a></li>
-    <li><a class="row l-olhar" href="olhar.html">
-      <span class="mirror "><span class="glass"><img src="assets/img/cabelo-iluminado.webp" width="810" height="621" alt="Rosto de mulher com sobrancelhas definidas e cabelo iluminado" style="object-position:62% 50%" loading="lazy" decoding="async"></span></span>
-      <span class="row-name">Olhar e maquiagem</span>
-      <span class="row-sum">Cílios, sobrancelhas e maquiagem.</span>
-      <span class="row-price">a partir de <b>R$ 45</b></span>
+    <li class="l-olhar"><a class="panel" href="olhar.html">
+      <img src="assets/img/cabelo-iluminado.webp" width="810" height="621" alt="Rosto de mulher com sobrancelhas definidas e cabelo iluminado" style="object-position:62% 50%" loading="lazy" decoding="async">
+      <span class="panel-copy">
+        <span class="panel-name">Olhar e maquiagem</span>
+        <span class="panel-more"><span>Cílios, sobrancelhas e maquiagem</span><b>Ver preços</b></span>
+      </span>
     </a></li>
-    <li><a class="row l-depilacao" href="depilacao.html">
-      <span class="mirror "><span class="glass"><img src="assets/img/orquidea.webp" width="620" height="1136" alt="Vaso branco com orquídea amarela na recepção do spa" loading="lazy" decoding="async"></span></span>
-      <span class="row-name">Depilação</span>
-      <span class="row-sum">Rosto, corpo, pernas e virilha.</span>
-      <span class="row-price">a partir de <b>R$ 8</b></span>
+    <li class="l-depilacao"><a class="panel" href="depilacao.html">
+      <img src="assets/img/orquidea.webp" width="620" height="1136" alt="Vaso branco com orquídea amarela na recepção do spa" loading="lazy" decoding="async">
+      <span class="panel-copy">
+        <span class="panel-name">Depilação</span>
+        <span class="panel-more"><span>Rosto, corpo, pernas e virilha</span><b>Ver preços</b></span>
+      </span>
     </a></li>
-    <li><a class="row l-estetica" href="estetica.html">
-      <span class="mirror "><span class="glass"><img src="assets/img/lavatorio.webp" width="1117" height="898" alt="Poltrona clara com a luz do sol entrando pela cortina do spa" style="object-position:20% 50%" loading="lazy" decoding="async"></span></span>
-      <span class="row-name">Estética e massagem</span>
-      <span class="row-sum">Cuidados faciais e corporais.</span>
-      <span class="row-price">a partir de <b>R$ 70</b></span>
+    <li class="l-estetica"><a class="panel" href="estetica.html">
+      <img src="assets/img/lavatorio.webp" width="1117" height="898" alt="Poltrona clara com a luz do sol entrando pela cortina do spa" style="object-position:20% 50%" loading="lazy" decoding="async">
+      <span class="panel-copy">
+        <span class="panel-name">Estética e massagem</span>
+        <span class="panel-more"><span>Massagem, drenagem e cuidados com a pele</span><b>Ver preços</b></span>
+      </span>
     </a></li>
   </ul>
 </section>
@@ -94,13 +99,21 @@
 </section>
 
 <section class="how">
-  <h2>Como agendar</h2>
-  <ol>
-    <li><b>Escolha os serviços</b><span>Toque em cada serviço que você quer. O site soma os valores.</span></li>
-    <li><b>Diga o melhor dia</b><span>Informe o dia e o período que você prefere.</span></li>
-    <li><b>Envie pelo WhatsApp</b><span>A mensagem já vai pronta. O spa confirma o horário com você.</span></li>
-  </ol>
-  <a class="btn btn-dark" href="agendar.html">Agendar agora</a>
+  <div>
+    <h2>Como agendar</h2>
+    <ol>
+      <li><b>Escolha os serviços</b><span>Toque no que você quer. O site soma os valores.</span></li>
+      <li><b>Diga o melhor dia</b><span>Informe o dia e o período que você prefere.</span></li>
+      <li><b>Envie pelo WhatsApp</b><span>O spa responde e confirma o horário com você.</span></li>
+    </ol>
+    <a class="btn btn-dark" href="agendar.html">Agendar agora</a>
+  </div>
+  <figure class="chat">
+    <figcaption>Exemplo do pedido que chega no WhatsApp</figcaption>
+    <p>Olá! Gostaria de agendar um horário na Vivere.</p>
+    <p><b>Serviços</b><br>Unhas: Spa dos pés (R$ 55)<br>Estética: Massagem relaxante (R$ 120)</p>
+    <p><b>Total: R$ 175</b><br>Período: Tarde</p>
+  </figure>
 </section>
 
 <section class="place">
@@ -123,6 +136,6 @@
   <nav aria-label="Rodapé"><a href="./" aria-current="page">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="agendar.html">Agendar</a></nav>
   <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
 </footer>
-<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Agendar</b></a>
+<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Continuar</b></a>
 </body>
 </html>

@@ -18,6 +18,7 @@ const from = { from: true };
 export const services = [
   {
     slug: "cabelo",
+    teaser: "Corte, cor, tratamentos e penteados",
     title: "Cabelo",
     summary: "Cortes, tratamentos, coloração e finalização.",
     image: { file: "penteado-semi-preso", w: 808, h: 1207, alt: "Penteado semi preso em cabelo com mechas loiras e ondas" },
@@ -56,6 +57,7 @@ export const services = [
   },
   {
     slug: "unhas",
+    teaser: "Manicure, pedicure, gel e spa dos pés",
     title: "Unhas",
     summary: "Cuidados e beleza para mãos e pés.",
     image: { file: "unhas-vinho", w: 900, h: 1482, alt: "Mão com unhas esmaltadas em tom vinho e anéis dourados" },
@@ -90,6 +92,7 @@ export const services = [
   },
   {
     slug: "olhar",
+    teaser: "Cílios, sobrancelhas e maquiagem",
     title: "Olhar e maquiagem",
     menu: "Olhar",
     summary: "Cílios, sobrancelhas e maquiagem.",
@@ -115,6 +118,7 @@ export const services = [
   },
   {
     slug: "depilacao",
+    teaser: "Rosto, corpo, pernas e virilha",
     title: "Depilação",
     summary: "Rosto, corpo, pernas e virilha.",
     image: { file: "orquidea", w: 620, h: 1136, alt: "Vaso branco com orquídea amarela na recepção do spa" },
@@ -153,6 +157,7 @@ export const services = [
   },
   {
     slug: "estetica",
+    teaser: "Massagem, drenagem e cuidados com a pele",
     title: "Estética e massagem",
     menu: "Estética",
     summary: "Cuidados faciais e corporais.",

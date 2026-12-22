@@ -1,16 +1,20 @@
 // Generates the static pages at the repository root. Run: node src/build.mjs
-import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { business as b, services } from "./content.mjs";
 
-const money = (v) => `R$ ${v.toLocaleString("pt-BR")}`;
+// Content hash in the URL, so visitors never get a stale stylesheet or script after a deploy.
+const asset = (path) => `${path}?v=${createHash("sha1").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex").slice(0, 8)}`;
+
+const money = (v) => `R$\u00a0${v.toLocaleString("pt-BR")}`;
 const waLink = (text) => `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(text)}`;
 const defaultWa = waLink("Olá! Gostaria de agendar um horário na Vivere.");
-const lowest = (s) => Math.min(...s.groups.flatMap(([, items]) => items.map((i) => i[1])));
 
 const img = (i, { eager = false, sizes = "" } = {}) =>
   `<img src="assets/img/${i.file}.webp" width="${i.w}" height="${i.h}" alt="${i.alt}"${i.pos ? ` style="object-position:${i.pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 
-const mirror = (i, cls = "", opts) => `<span class="mirror ${cls}"><span class="glass">${img(i, opts)}</span></span>`;
+const mirror = (i, cls = "", opts, label = "") =>
+  `<span class="mirror ${cls}"><span class="glass">${img(i, opts)}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
 
 const monogram = `<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg>`;
 const wordmark = `<span class="wm"><b>VIVERE</b><i>spa concept</i></span>`;
@@ -44,10 +48,10 @@ function page({ slug, title, description, body }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css">
-<script src="assets/script.js" defer></script>
+<link rel="stylesheet" href="${asset("assets/styles.css")}">
+<script src="${asset("assets/script.js")}" defer></script>
 </head>
-<body class="p-${slug}" data-page="${slug}">
+<body class="p-${slug} l-${slug}" data-page="${slug}">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="top">
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início">${monogram}${wordmark}</a>
@@ -68,7 +72,7 @@ ${body}
   <nav aria-label="Rodapé">${nav}<a href="agendar.html">Agendar</a></nav>
   <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
 </footer>
-${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Agendar</b></a>`}
+${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Continuar</b></a>`}
 </body>
 </html>
 `;
@@ -77,8 +81,8 @@ ${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span da
 
 /* ---------- Home ---------- */
 const by = Object.fromEntries(services.map((s) => [s.slug, s]));
-const heroMirror = (s, cls, image) =>
-  `<a class="stand ${cls}" href="${s.slug}.html">${mirror(image ?? s.image, "", { eager: true })}<span class="plinth">${s.menu ?? s.title}</span></a>`;
+const heroMirror = (s, cls) =>
+  `<a class="stand ${cls}" href="${s.slug}.html">${mirror(s.image, "", { eager: true }, s.menu ?? s.title)}</a>`;
 
 page({
   slug: "index",
@@ -95,20 +99,21 @@ page({
     </div>
   </div>
   <div class="stands">
-    ${heroMirror(by.estetica, "s3")}
     ${heroMirror(by.unhas, "s2")}
     ${heroMirror(by.cabelo, "s1")}
+    ${heroMirror(by.estetica, "s3")}
   </div>
 </section>
 
-<section class="index" id="servicos">
+<section class="gallery" id="servicos">
   <h2>Serviços e preços</h2>
-  <ul>
-    ${services.map((s) => `<li><a class="row l-${s.slug}" href="${s.slug}.html">
-      ${mirror(s.image)}
-      <span class="row-name">${s.title}</span>
-      <span class="row-sum">${s.summary}</span>
-      <span class="row-price">a partir de <b>${money(lowest(s))}</b></span>
+  <ul class="panels">
+    ${services.map((s, i) => `<li class="l-${s.slug}${i ? "" : " open"}"><a class="panel" href="${s.slug}.html">
+      ${img(s.image)}
+      <span class="panel-copy">
+        <span class="panel-name">${s.title}</span>
+        <span class="panel-more"><span>${s.teaser}</span><b>Ver preços</b></span>
+      </span>
     </a></li>`).join("\n    ")}
   </ul>
 </section>
@@ -123,13 +128,21 @@ page({
 </section>
 
 <section class="how">
-  <h2>Como agendar</h2>
-  <ol>
-    <li><b>Escolha os serviços</b><span>Toque em cada serviço que você quer. O site soma os valores.</span></li>
-    <li><b>Diga o melhor dia</b><span>Informe o dia e o período que você prefere.</span></li>
-    <li><b>Envie pelo WhatsApp</b><span>A mensagem já vai pronta. O spa confirma o horário com você.</span></li>
-  </ol>
-  <a class="btn btn-dark" href="agendar.html">Agendar agora</a>
+  <div>
+    <h2>Como agendar</h2>
+    <ol>
+      <li><b>Escolha os serviços</b><span>Toque no que você quer. O site soma os valores.</span></li>
+      <li><b>Diga o melhor dia</b><span>Informe o dia e o período que você prefere.</span></li>
+      <li><b>Envie pelo WhatsApp</b><span>O spa responde e confirma o horário com você.</span></li>
+    </ol>
+    <a class="btn btn-dark" href="agendar.html">Agendar agora</a>
+  </div>
+  <figure class="chat">
+    <figcaption>Exemplo do pedido que chega no WhatsApp</figcaption>
+    <p>Olá! Gostaria de agendar um horário na Vivere.</p>
+    <p><b>Serviços</b><br>Unhas: Spa dos pés (R$ 55)<br>Estética: Massagem relaxante (R$ 120)</p>
+    <p><b>Total: R$ 175</b><br>Período: Tarde</p>
+  </figure>
 </section>
 
 <section class="place">
@@ -145,9 +158,9 @@ page({
 
 /* ---------- Service pages ---------- */
 const item = (s) => ([name, price, o = {}]) => `<li><button class="svc" type="button" aria-pressed="false" data-id="${s.slug}:${name}" data-name="${name}" data-area="${s.menu ?? s.title}" data-price="${price}"${o.from ? " data-from" : ""}>
+        <span class="tick" aria-hidden="true"></span>
         <span class="svc-name">${name}${o.note ? `<small>${o.note}</small>` : ""}</span>
         <span class="svc-price">${o.from ? "<small>a partir de</small> " : ""}${money(price)}</span>
-        <span class="tick" aria-hidden="true"></span>
       </button></li>`;
 
 services.forEach((s, n) => {
@@ -157,21 +170,19 @@ services.forEach((s, n) => {
     title: `${s.title}: serviços e preços | Vivere Spa Concept`,
     description: `${s.summary} Veja os preços e agende pelo WhatsApp na Vivere, em Campo Grande.`,
     body: `
-<section class="s-hero l-${s.slug}">
-  <div class="s-copy">
+<section class="studio l-${s.slug}">
+  <div class="studio-mirror">${mirror(s.image, "big", { eager: true })}</div>
+  <div class="studio-menu">
     <h1>${s.title}</h1>
-    <p>${s.tagline ?? s.summary}</p>
+    <p class="intro">${s.tagline ?? s.summary}</p>
     <ul class="jump">${s.groups.map(([g], i) => `<li><a href="#g${i + 1}">${g}</a></li>`).join("")}</ul>
+    <p class="hint">Toque nos serviços que você quer. No fim, você envia o pedido pelo WhatsApp.</p>
+    ${s.groups.map(([g, items], i) => `<div class="group" id="g${i + 1}">
+      <h2>${g}</h2>
+      <ul>${items.map(item(s)).join("")}</ul>
+    </div>`).join("\n    ")}
+    ${s.onRequest ? `<p class="ask"><b>Também fazemos:</b> ${s.onRequest}. <a href="${waLink(`Olá! Gostaria de saber o valor de: ${s.onRequest}.`)}" target="_blank" rel="noopener">Consulte o valor no WhatsApp</a></p>` : ""}
   </div>
-  <div class="s-mirror">${mirror(s.image, "big", { eager: true })}</div>
-</section>
-<section class="menu-list l-${s.slug}">
-  <p class="hint">Toque nos serviços que você quer. No fim, você envia o pedido pelo WhatsApp.</p>
-  ${s.groups.map(([g, items], i) => `<div class="group" id="g${i + 1}">
-    <h2>${g}</h2>
-    <ul>${items.map(item(s)).join("")}</ul>
-  </div>`).join("\n  ")}
-  ${s.onRequest ? `<p class="ask"><b>Também fazemos:</b> ${s.onRequest}. <a href="${waLink(`Olá! Gostaria de saber o valor de: ${s.onRequest}.`)}" target="_blank" rel="noopener">Consulte o valor no WhatsApp</a></p>` : ""}
 </section>
 ${s.detail ? `<figure class="detail l-${s.slug}">${mirror(s.detail)}<figcaption>${s.detail.caption}</figcaption></figure>` : ""}
 <a class="next l-${next.slug}" href="${next.slug}.html"><small>Ver também</small><span>${next.title}</span></a>`,
