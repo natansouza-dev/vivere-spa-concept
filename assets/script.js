@@ -121,17 +121,30 @@
     });
   }
 
-  /* Clips load and play only while they are near the screen. */
+  /* Clips. Some Android browsers (Xiaomi, UC, QQ and others) hand every video to their own
+     player, which ignores the page layout. Only browsers known to behave get the clip;
+     everyone else keeps the photo. */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const saveData = navigator.connection?.saveData;
-  if (!calm && !saveData && "IntersectionObserver" in window) {
-    const vio = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) {
-        if (!v.src) v.src = v.dataset.src;
-        v.play().catch(() => { /* autoplay blocked: the poster stays */ });
-      } else if (v.src) v.pause();
+  const ua = navigator.userAgent;
+  const playsInline = !/Android/i.test(ua)
+    || /(SamsungBrowser|Firefox|EdgA|OPR)\/[\d.]+/.test(ua)
+    || (/Chrome\/[\d.]+ (Mobile )?Safari\/[\d.]+$/.test(ua) && !/Version\/|; wv\)|Xiaomi|Miui/i.test(ua));
+  const clipsAllowed = playsInline && !calm && !navigator.connection?.saveData;
+  if (clipsAllowed && "IntersectionObserver" in window) {
+    const near = new IntersectionObserver((entries) => entries.forEach(({ target: box, isIntersecting }) => {
+      let v = $("video", box);
+      if (!isIntersecting) { v?.pause(); return; }
+      if (!v) {
+        v = document.createElement("video");
+        Object.assign(v, { muted: true, loop: true, playsInline: true, src: box.dataset.clip });
+        v.setAttribute("muted", "");
+        v.setAttribute("aria-hidden", "true");
+        v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+        box.append(v);
+      }
+      v.play().catch(() => { /* autoplay blocked: the photo stays */ });
     }), { threshold: 0.15 });
-    const start = () => $$("video[data-src]").forEach((v) => { v.muted = true; vio.observe(v); });
+    const start = () => $$("[data-clip]").forEach((box) => near.observe(box));
     // Text and photos first: clips wait until the page has finished loading.
     if (document.readyState === "complete") start();
     else addEventListener("load", start, { once: true });
@@ -162,8 +175,8 @@
   const looks = $$(".look");
   const narrow = matchMedia("(max-width: 820px)");
   const ratio = (l) => {
-    const m = l.querySelector("img, video");
-    return m.tagName === "VIDEO" ? 16 / 9 : m.getAttribute("height") / m.getAttribute("width");
+    const m = $("img", l);
+    return m.getAttribute("height") / m.getAttribute("width");
   };
   // Fill the shortest column first, then CSS stretches the tiles so every column ends on the same line.
   const layout = () => {
@@ -216,9 +229,10 @@
     let current = null;
     const show = (look) => {
       current = look;
-      const { full, video, title, area } = look.dataset;
+      const { full, title, area } = look.dataset;
+      const video = clipsAllowed && look.dataset.video;
       const media = document.createElement(video ? "video" : "img");
-      if (video) Object.assign(media, { src: video, poster: full, muted: true, loop: true, playsInline: true, autoplay: !calm, controls: calm });
+      if (video) Object.assign(media, { src: video, poster: full, muted: true, loop: true, playsInline: true, autoplay: true });
       else Object.assign(media, { src: full, alt: title });
       $("[data-stage]").replaceChildren(media);
       $("[data-lb-title]").textContent = title;

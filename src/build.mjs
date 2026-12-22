@@ -18,12 +18,12 @@ const img = ({ file, alt, pos }, { eager = false, width = "50vw" } = {}) => {
   const avif = [400, 640, 900].filter((x) => x < w).map((x) => `${path}-${x}.avif ${x}w`).concat(`${path}.avif ${w}w`).join(", ");
   return `<picture><source type="image/avif" srcset="${avif}" sizes="${width}"><img src="${path}-640.webp" srcset="${path}-640.webp 640w, ${path}.webp ${w}w" sizes="${width}" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 };
-// Silent looping clip. The script loads it only when it gets near the screen.
-const clip = (name, label) =>
-  `<video muted loop playsinline preload="none" poster="assets/img/${name}-640.webp" data-src="assets/video/${name}.mp4" aria-label="${label}"></video>`;
+// A photo that may come alive. The page always ships the photo; the script lays a silent
+// looping clip over it only in browsers that play video inside the page.
+const clip = (name, alt, opts) => `<span class="live" data-clip="assets/video/${name}.mp4">${img({ file: name, alt }, opts)}</span>`;
 
 const mirror = (i, cls = "", opts, label = "") =>
-  `<span class="mirror ${cls}"><span class="glass">${opts?.video ? clip(opts.video, i.alt) : img(i, { width: "(max-width:820px) 54vw, 24vw", ...opts })}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
+  `<span class="mirror ${cls}"><span class="glass">${opts?.video ? clip(opts.video, i.alt, { width: "(max-width:820px) 54vw, 24vw", ...opts }) : img(i, { width: "(max-width:820px) 54vw, 24vw", ...opts })}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
 const instagramUrl = `https://www.instagram.com/${b.instagram}/`;
@@ -35,7 +35,7 @@ const hoursTable = () => `<div class="hours">
     </div>`;
 
 const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-full="assets/img/${l.file}.webp"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
-      ${l.video ? clip(l.video, l.title) : img({ file: l.file, alt: "" }, { width })}
+      ${l.video ? clip(l.video, "", { width }) : img({ file: l.file, alt: "" }, { width })}
       <span>${l.title}</span>
     </button>`;
 const lightbox = `<dialog class="lightbox" aria-label="Foto do catálogo">
@@ -166,7 +166,7 @@ page({
   <h2>Serviços e preços</h2>
   <ul class="panels">
     ${services.map((s, i) => `<li class="l-${s.slug}${i ? "" : " open"}"><a class="panel" href="${s.slug}.html">
-      ${s.video ? clip(s.video, "") : img(s.image, { width: "(max-width:820px) 100vw, 42vw" })}
+      ${s.video ? clip(s.video, "", { width: "(max-width:820px) 100vw, 42vw" }) : img(s.image, { width: "(max-width:820px) 100vw, 42vw" })}
       <span class="panel-copy">
         <span class="panel-name">${s.title}</span>
         <span class="panel-more"><span>${s.teaser}</span><b>Ver preços</b></span>
