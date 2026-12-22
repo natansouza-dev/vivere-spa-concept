@@ -162,14 +162,21 @@ address{font-style:normal}
 .is-aligned .live,.panel .live{position:absolute;inset:0}
 .is-aligned :is(img,video){position:absolute;inset:0;height:100%;object-fit:cover}
 /* The card takes the shape of each photo (--ratio), so nothing is cropped or letterboxed */
-.lightbox{--vh:100vh;--copy:340px;--h:min(calc(var(--vh) - 48px),820px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 208px));width:100vw;height:var(--vh);max-width:none;max-height:none;padding:0;border:0;overflow:hidden auto;background:none;color:var(--porcelain)}
+.lightbox{--vh:100vh;--copy:380px;--h:min(calc(var(--vh) - 48px),820px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 208px));width:100vw;height:var(--vh);max-width:none;max-height:none;padding:0;border:0;overflow:hidden auto;background:none;color:var(--porcelain)}
 @supports (height:100svh){.lightbox{--vh:100svh}}
 .lightbox[open]{display:grid}
 .lightbox::backdrop{background:#0b0402e6}
 .lb-card{position:relative;display:grid;grid-template-columns:var(--w) var(--copy);margin:auto;border-radius:28px;background:#1d0e07;box-shadow:0 0 0 1px #e6c59455}
-.lb-stage{height:calc(var(--w)/var(--ratio));border-radius:28px 0 0 28px;overflow:hidden;background:#0e0603}
+.lb-stage{height:calc(var(--w)/var(--ratio));border-radius:28px 0 0 28px;overflow:hidden;background:#0e0603 center/cover}
 .lb-stage :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
-.lb-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:72px 36px 32px}
+.lb-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:72px 36px 28px}
+.lb-copy h2{font-size:2.375rem}
+.lb-note{margin:0;font-size:1.125rem;line-height:1.5;color:#ead9c9}
+.lb-services{width:100%;margin-block:10px}
+.lb-services h3{margin:0 0 6px;font:500 1rem/1.4 var(--body);color:var(--gold)}
+.lb-services dl{margin:0}
+.lb-services dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid #e6c59433;line-height:1.3}
+.lb-services dd{margin:0;flex:none;max-width:9.5em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .lb-prices{display:flex;align-items:center;min-height:44px;color:var(--gold);text-underline-offset:6px}
 .lb-arrow{position:fixed;top:50%;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin-top:-30px;padding:0;border:1px solid #e6c594aa;border-radius:50%;background:#1d0e07b8;color:var(--gold);cursor:pointer;transition:background .3s,color .3s}
 .lb-arrow svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
@@ -408,10 +415,13 @@ address{font-style:normal}
   .cat-grid.is-aligned,.is-aligned>div{gap:10px}
   .cat-grid .look{margin-bottom:10px;border-radius:14px;font-size:1rem}
   .look span{padding:12px}
-  .lightbox{--h:calc(var(--vh) - 244px);--w:min(calc(100vw - 24px),max(220px,calc(var(--h)*var(--ratio))))}
+  .lightbox{--h:calc(var(--vh) - 370px);--w:min(calc(100vw - 24px),max(270px,calc(var(--h)*var(--ratio))))}
   .lb-card{grid-template-columns:var(--w);border-radius:24px}
   .lb-stage{border-radius:24px 24px 0 0}
   .lb-copy{gap:8px;padding:18px 18px 10px}
+  .lb-note{display:none}
+  .lb-copy .btn{order:1}.lb-services{order:2;margin-block:6px 0}.lb-prices{order:3}
+  .lb-services dl div{gap:10px;padding:7px 0}
   .lb-copy h2{font-size:clamp(1.45rem,3.4vh,1.75rem)}
   .lb-copy .btn{width:100%;padding-inline:8px;white-space:nowrap}
   .lb-prices{align-self:center}
@@ -466,10 +476,15 @@ address{font-style:normal}
   .studio-mirror .mirror{width:min(100%,168px,calc((100vh - 110px)*.526));width:min(100%,168px,calc((100svh - 110px)*.526))}
   .tray{min-height:0;padding-block:6px max(6px,env(safe-area-inset-bottom))}
   .tray b{min-height:48px}
-  .lightbox{--copy:270px;--h:calc(var(--vh) - 20px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 32px))}
+  .lightbox{--copy:300px;--h:calc(var(--vh) - 20px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 32px))}
   .lb-card{grid-template-columns:var(--w) var(--copy)}
   .lb-stage{border-radius:24px 0 0 24px}
-  .lb-copy{gap:8px;padding:64px 22px 12px}
+  .lb-copy{gap:6px;padding:16px 20px 6px}
+  .lb-copy h2{padding-right:52px;font-size:1.375rem}
+  .lb-note{display:none}
+  .lb-services{margin-block:2px}.lb-services h3{margin:0}
+  .lb-services dl div{padding:4px 0}
+  .lb-close{top:10px;right:10px}
   .picker{overflow-y:auto}
 }
 /* iOS shows an empty date field as a blank box, so it needs a visible prompt */

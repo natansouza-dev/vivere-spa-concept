@@ -229,14 +229,24 @@
     let current = null;
     const show = (look) => {
       current = look;
-      const { full, title, area, ratio } = look.dataset;
+      const { full, title, area, ratio, note, services } = look.dataset;
       box.style.setProperty("--ratio", ratio);
       const video = clipsAllowed && look.dataset.video;
       const media = document.createElement(video ? "video" : "img");
       if (video) Object.assign(media, { src: video, poster: full, muted: true, loop: true, playsInline: true, autoplay: true });
       else Object.assign(media, { src: full, alt: title });
+      // The thumbnail is already loaded, so it stands in until the large photo arrives.
+      const thumb = $("img", look)?.currentSrc;
+      $("[data-stage]").style.backgroundImage = thumb ? `url("${thumb}")` : "";
       $("[data-stage]").replaceChildren(media);
       $("[data-lb-title]").textContent = title;
+      $("[data-lb-note]").textContent = note;
+      $("[data-lb-services]").replaceChildren(...services.split(";").map((s) => {
+        const row = document.createElement("div");
+        row.append(...s.split("|").map((text, i) => Object.assign(document.createElement(i ? "dd" : "dt"), { textContent: text })));
+        return row;
+      }));
+      box.scrollTop = 0;
       $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Vi no catálogo do site o trabalho "${title}" e quero um parecido. Pode me ajudar?`)}`;
       $("[data-lb-prices]").href = `${area}.html`;
     };

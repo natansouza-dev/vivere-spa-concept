@@ -34,7 +34,14 @@ const hoursTable = () => `<div class="hours">
       <dl>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<div data-day="${d}"><dt>${dayNames[d]}</dt><dd>${b.hours[d] ? b.hours[d].join(" às ") : "Fechado"}</dd></div>`).join("")}</dl>
     </div>`;
 
-const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-full="assets/img/${l.file}.webp" data-ratio="${(sizes[l.file][0] / sizes[l.file][1]).toFixed(4)}"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
+const priceList = new Map(services.flatMap((s) => s.groups.flatMap(([, items]) => items.map((i) => [i[0], i]))));
+const lookServices = (l) => l.services.map((name) => {
+  const found = priceList.get(name);
+  if (!found) throw new Error(`Unknown service "${name}" in look "${l.title}"`);
+  const [, price, o = {}] = found;
+  return `${name}|${o.from ? "desde " : ""}${money(price)}`;
+}).join(";");
+const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-note="${l.note}" data-services="${lookServices(l)}" data-full="assets/img/${l.file}.webp" data-ratio="${(sizes[l.file][0] / sizes[l.file][1]).toFixed(4)}"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
       ${l.video ? clip(l.video, "", { width }) : img({ file: l.file, alt: "" }, { width })}
       <span>${l.title}</span>
     </button>`;
@@ -49,8 +56,13 @@ const lightbox = `<dialog class="lightbox" aria-label="Foto do catálogo">
     </div>
     <div class="lb-copy">
       <h2 data-lb-title></h2>
+      <p class="lb-note" data-lb-note></p>
+      <div class="lb-services">
+        <h3>Serviços relacionados</h3>
+        <dl data-lb-services></dl>
+      </div>
       <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">Quero um parecido</a>
-      <a class="lb-prices" data-lb-prices>Ver preços</a>
+      <a class="lb-prices" data-lb-prices>Ver todos os preços</a>
     </div>
     <button class="lb-close" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button>
   </div>
