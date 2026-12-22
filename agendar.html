@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=f9d9ab05">
+<link rel="stylesheet" href="assets/styles.css?v=9b319c5c">
 <script src="assets/script.js?v=a6f8e9f7" defer></script>
 </head>
 <body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
@@ -33,38 +33,31 @@
 </header>
 <main id="conteudo">
 
-<section class="book">
+<form class="book" id="booking" novalidate>
   <div class="book-form">
     <h1>Agendar horário</h1>
-    <p class="lead">Preencha e envie. A Vivere responde no WhatsApp para confirmar o horário.</p>
-    <form id="booking" novalidate>
-      <fieldset>
-        <legend>Serviços escolhidos</legend>
-        <ul class="chosen" data-chosen></ul>
-        <p class="empty" data-empty>Você ainda não escolheu nenhum serviço. Pode escolher aqui embaixo ou só contar o que quer na mensagem.</p>
-        <div class="areas"><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a></div>
-      </fieldset>
-      <label>Seu nome<input name="name" autocomplete="given-name" required></label>
-      <p class="err" id="name-err" hidden>Escreva seu nome para a Vivere saber quem está chamando.</p>
-      <label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
-      <p class="err" id="day-note" aria-live="polite" hidden>A Vivere não abre nesse dia. Escolha de terça a sábado.</p>
-      <fieldset class="periods">
-        <legend>Período</legend>
-        <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
-      </fieldset>
-      <label>Mensagem <em>opcional</em><textarea name="note" rows="3"></textarea></label>
-      <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
-    </form>
-  </div>
-  <aside class="book-side">
-    <span class="mirror big"><span class="glass"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="30vw" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:72% 50%" fetchpriority="high" decoding="async"></span></span>
-    <address><b>R. Yokoama, 22</b><br>Vila Palmira, Campo Grande, MS<br><a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
-    <div class="hours">
-      <p class="status" data-status hidden></p>
-      <dl><div data-day="1"><dt>Segunda</dt><dd>Fechado</dd></div><div data-day="2"><dt>Terça</dt><dd>08:30 às 18:00</dd></div><div data-day="3"><dt>Quarta</dt><dd>08:30 às 18:00</dd></div><div data-day="4"><dt>Quinta</dt><dd>08:30 às 18:00</dd></div><div data-day="5"><dt>Sexta</dt><dd>08:30 às 18:00</dd></div><div data-day="6"><dt>Sábado</dt><dd>08:00 às 18:00</dd></div><div data-day="0"><dt>Domingo</dt><dd>Fechado</dd></div></dl>
+    <p class="lead">A Vivere responde no WhatsApp para confirmar.</p>
+    <div class="pair">
+      <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
+        <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
+      <div><label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
+        <p class="err" id="day-note" aria-live="polite" hidden>Fechado nesse dia. Escolha de terça a sábado.</p></div>
     </div>
-  </aside>
-</section>
+    <fieldset class="periods">
+      <legend>Período</legend>
+      <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
+    </fieldset>
+    <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
+  </div>
+  <span class="mirror book-mirror"><span class="glass"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="30vw" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:72% 50%" fetchpriority="high" decoding="async"></span></span>
+  <section class="order">
+    <h2>Serviços escolhidos</h2>
+    <ul class="chosen" data-chosen tabindex="-1"></ul>
+    <p class="empty" data-empty>Nenhum serviço ainda. Escolha uma área ou conte o que quer na mensagem.</p>
+    <nav class="areas" aria-label="Adicionar serviços"><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a></nav>
+    <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+  </section>
+</form>
 </main>
 <footer class="foot">
   <div class="foot-grid">

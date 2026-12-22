@@ -288,34 +288,30 @@ page({
   title: "Agendar horário | Vivere Spa Concept",
   description: "Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.",
   body: `
-<section class="book">
+<form class="book" id="booking" novalidate>
   <div class="book-form">
     <h1>Agendar horário</h1>
-    <p class="lead">Preencha e envie. A Vivere responde no WhatsApp para confirmar o horário.</p>
-    <form id="booking" novalidate>
-      <fieldset>
-        <legend>Serviços escolhidos</legend>
-        <ul class="chosen" data-chosen></ul>
-        <p class="empty" data-empty>Você ainda não escolheu nenhum serviço. Pode escolher aqui embaixo ou só contar o que quer na mensagem.</p>
-        <div class="areas">${services.map((s) => `<a href="${s.slug}.html">${s.menu ?? s.title}</a>`).join("")}</div>
-      </fieldset>
-      <label>Seu nome<input name="name" autocomplete="given-name" required></label>
-      <p class="err" id="name-err" hidden>Escreva seu nome para a Vivere saber quem está chamando.</p>
-      <label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
-      <p class="err" id="day-note" aria-live="polite" hidden>A Vivere não abre nesse dia. Escolha de terça a sábado.</p>
-      <fieldset class="periods">
-        <legend>Período</legend>
-        ${["Qualquer horário", "Manhã", "Tarde"].map((p, i) => `<label><input type="radio" name="period" value="${p}"${i ? "" : " checked"}><span>${p}</span></label>`).join("")}
-      </fieldset>
-      <label>Mensagem <em>opcional</em><textarea name="note" rows="3"></textarea></label>
-      <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
-    </form>
+    <p class="lead">A Vivere responde no WhatsApp para confirmar.</p>
+    <div class="pair">
+      <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
+        <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
+      <div><label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
+        <p class="err" id="day-note" aria-live="polite" hidden>Fechado nesse dia. Escolha de terça a sábado.</p></div>
+    </div>
+    <fieldset class="periods">
+      <legend>Período</legend>
+      ${["Qualquer horário", "Manhã", "Tarde"].map((p, i) => `<label><input type="radio" name="period" value="${p}"${i ? "" : " checked"}><span>${p}</span></label>`).join("")}
+    </fieldset>
+    <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
   </div>
-  <aside class="book-side">
-    ${mirror({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "72% 50%" }, "big", { eager: true })}
-    <address><b>${b.street}</b><br>${b.district}<br><a href="${b.maps}" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
-    ${hoursTable()}
-  </aside>
-</section>`,
+  ${mirror({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "72% 50%" }, "book-mirror", { eager: true })}
+  <section class="order">
+    <h2>Serviços escolhidos</h2>
+    <ul class="chosen" data-chosen tabindex="-1"></ul>
+    <p class="empty" data-empty>Nenhum serviço ainda. Escolha uma área ou conte o que quer na mensagem.</p>
+    <nav class="areas" aria-label="Adicionar serviços">${services.map((s) => `<a href="${s.slug}.html">${s.menu ?? s.title}</a>`).join("")}</nav>
+    <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+  </section>
+</form>`,
 });
 console.log("Built", services.length + 3, "pages");
