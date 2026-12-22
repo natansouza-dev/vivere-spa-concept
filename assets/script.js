@@ -81,7 +81,7 @@
   const setMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
-    burger.textContent = open ? "Fechar" : "Menu";
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   };
   burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
   addEventListener("keydown", (e) => {

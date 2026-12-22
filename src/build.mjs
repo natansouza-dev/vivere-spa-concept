@@ -100,7 +100,7 @@ function page({ slug, title, description, body }) {
   <nav id="menu" class="nav" aria-label="Principal">${nav}<a class="nav-wa" href="${defaultWa}" target="_blank" rel="noopener">WhatsApp ${b.phoneLabel}</a></nav>
   <a class="round top-ig" href="${instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram da Vivere">${icon("instagram")}</a>
   <a class="btn btn-gold top-cta" href="agendar.html"${slug === "agendar" ? ' aria-current="page"' : ""}>Agendar</a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
 </header>
 <main id="conteudo">
 ${body}
