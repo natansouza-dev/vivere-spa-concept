@@ -161,17 +161,32 @@ address{font-style:normal}
 .cat-grid.is-aligned .look{flex:var(--r) 0 auto;margin:0;aspect-ratio:1/var(--r)}
 .is-aligned .live,.panel .live{position:absolute;inset:0}
 .is-aligned :is(img,video){position:absolute;inset:0;height:100%;object-fit:cover}
-.lightbox{width:fit-content;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);padding:0;border:0;border-radius:28px;overflow:hidden;background:#1d0e07;color:var(--porcelain);box-shadow:0 0 0 1px #e6c59455}
-.lightbox[open]{display:grid;grid-template-columns:auto 380px}
+/* The card takes the shape of each photo (--ratio), so nothing is cropped or letterboxed */
+.lightbox{--vh:100vh;--copy:340px;--h:min(calc(var(--vh) - 48px),820px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 208px));width:100vw;height:var(--vh);max-width:none;max-height:none;padding:0;border:0;overflow:hidden auto;background:none;color:var(--porcelain)}
+@supports (height:100svh){.lightbox{--vh:100svh}}
+.lightbox[open]{display:grid}
 .lightbox::backdrop{background:#0b0402e6}
-.lb-stage{display:grid;place-items:center;background:#0e0603}
-.lb-stage :is(img,video){height:min(calc(100vh - 32px),800px);height:min(calc(100svh - 32px),800px);width:auto;max-width:min(640px,55vw);object-fit:contain}
-.lb-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:72px 40px 32px}
+.lb-card{position:relative;display:grid;grid-template-columns:var(--w) var(--copy);margin:auto;border-radius:28px;background:#1d0e07;box-shadow:0 0 0 1px #e6c59455}
+.lb-stage{height:calc(var(--w)/var(--ratio));border-radius:28px 0 0 28px;overflow:hidden;background:#0e0603}
+.lb-stage :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+.lb-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:72px 36px 32px}
 .lb-prices{display:flex;align-items:center;min-height:44px;color:var(--gold);text-underline-offset:6px}
-.lb-nav{display:flex;gap:10px;margin-top:28px}
-.lb-nav button,.lb-close{min-height:48px;padding:0 20px;border:1px solid #f5ece466;border-radius:99px;background:#1d0e07cc;color:inherit;font:500 1rem var(--body);cursor:pointer}
-.lb-nav button:hover,.lb-close:hover{background:var(--porcelain);color:var(--ink)}
-.lb-close{position:absolute;top:18px;right:18px}
+.lb-arrow{position:fixed;top:50%;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin-top:-30px;padding:0;border:1px solid #e6c594aa;border-radius:50%;background:#1d0e07b8;color:var(--gold);cursor:pointer;transition:background .3s,color .3s}
+.lb-arrow svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.lb-arrow[data-prev]{left:max(22px,calc(50vw - 690px))}
+.lb-arrow[data-next]{right:max(22px,calc(50vw - 690px))}
+@media (hover:hover){.lb-arrow:hover{background:var(--gold);color:var(--ink)}.lb-arrow[data-prev]:hover svg{transform:translateX(-3px)}.lb-arrow[data-next]:hover svg{transform:translateX(3px)}}
+.lb-close{position:absolute;top:18px;right:18px;z-index:1;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid #e6c594aa;border-radius:50%;background:#1d0e07b8;color:var(--gold);cursor:pointer;transition:background .3s,color .3s}
+.lb-close svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;transition:transform .4s}
+@media (hover:hover){.lb-close:hover{background:var(--gold);color:var(--ink)}.lb-close:hover svg{transform:rotate(90deg)}}
+@media (max-width:1100px){
+  .lightbox{--copy:300px;--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 48px))}
+  .lb-photo{position:relative}
+  .lb-arrow{position:absolute;width:52px;height:52px;margin-top:-26px}
+  .lb-arrow[data-prev]{left:12px}
+  .lb-arrow[data-next]{right:12px}
+  .lb-copy{padding-inline:28px}
+}
 
 /* Opening hours */
 .hours{width:100%;max-width:340px;font-size:1.0625rem}
@@ -393,13 +408,14 @@ address{font-style:normal}
   .cat-grid.is-aligned,.is-aligned>div{gap:10px}
   .cat-grid .look{margin-bottom:10px;border-radius:14px;font-size:1rem}
   .look span{padding:12px}
-  .lightbox{width:100vw;height:100vh;height:100svh;max-width:none;max-height:none;border-radius:0}
-  .lightbox[open]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
-  .lb-stage{position:relative;min-height:0;overflow:hidden}
-  .lb-stage :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none}
-  .lb-copy{gap:10px;padding:18px 20px max(20px,env(safe-area-inset-bottom))}
+  .lightbox{--h:calc(var(--vh) - 244px);--w:min(calc(100vw - 24px),max(220px,calc(var(--h)*var(--ratio))))}
+  .lb-card{grid-template-columns:var(--w);border-radius:24px}
+  .lb-stage{border-radius:24px 24px 0 0}
+  .lb-copy{gap:8px;padding:18px 18px 10px}
+  .lb-copy h2{font-size:1.75rem}
   .lb-copy .btn{width:100%}
-  .lb-nav{margin-top:0;width:100%}.lb-nav button{flex:1}
+  .lb-prices{align-self:center}
+  .lb-close{top:12px;right:12px}
   .foot-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.foot nav h2{grid-column:1/-1}
   .foot-word{font-size:25vw}
@@ -450,8 +466,10 @@ address{font-style:normal}
   .studio-mirror .mirror{width:min(100%,168px,calc((100vh - 110px)*.526));width:min(100%,168px,calc((100svh - 110px)*.526))}
   .tray{min-height:0;padding-block:6px max(6px,env(safe-area-inset-bottom))}
   .tray b{min-height:48px}
-  .lb-copy{overflow-y:auto;justify-content:flex-start;gap:10px;padding:64px 24px 16px}
-  .lb-nav{margin-top:0}
+  .lightbox{--copy:270px;--h:calc(var(--vh) - 20px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 32px))}
+  .lb-card{grid-template-columns:var(--w) var(--copy)}
+  .lb-stage{border-radius:24px 0 0 24px}
+  .lb-copy{gap:8px;padding:64px 22px 12px}
   .picker{overflow-y:auto}
 }
 /* iOS shows an empty date field as a blank box, so it needs a visible prompt */

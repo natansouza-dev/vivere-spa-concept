@@ -229,7 +229,8 @@
     let current = null;
     const show = (look) => {
       current = look;
-      const { full, title, area } = look.dataset;
+      const { full, title, area, ratio } = look.dataset;
+      box.style.setProperty("--ratio", ratio);
       const video = clipsAllowed && look.dataset.video;
       const media = document.createElement(video ? "video" : "img");
       if (video) Object.assign(media, { src: video, poster: full, muted: true, loop: true, playsInline: true, autoplay: true });

@@ -34,19 +34,26 @@ const hoursTable = () => `<div class="hours">
       <dl>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<div data-day="${d}"><dt>${dayNames[d]}</dt><dd>${b.hours[d] ? b.hours[d].join(" às ") : "Fechado"}</dd></div>`).join("")}</dl>
     </div>`;
 
-const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-full="assets/img/${l.file}.webp"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
+const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-full="assets/img/${l.file}.webp" data-ratio="${(sizes[l.file][0] / sizes[l.file][1]).toFixed(4)}"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
       ${l.video ? clip(l.video, "", { width }) : img({ file: l.file, alt: "" }, { width })}
       <span>${l.title}</span>
     </button>`;
+const arrow = (attr, label, path) =>
+  `<button class="lb-arrow" type="button" ${attr} aria-label="${label}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg></button>`;
 const lightbox = `<dialog class="lightbox" aria-label="Foto do catálogo">
-  <div class="lb-stage" data-stage></div>
-  <div class="lb-copy">
-    <h2 data-lb-title></h2>
-    <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">Quero um parecido</a>
-    <a class="lb-prices" data-lb-prices>Ver preços</a>
-    <div class="lb-nav"><button type="button" data-prev>Anterior</button><button type="button" data-next>Próxima</button></div>
+  <div class="lb-card">
+    <div class="lb-photo">
+      <div class="lb-stage" data-stage></div>
+      ${arrow("data-prev", "Foto anterior", "M27 16H5M13 8l-8 8 8 8")}
+      ${arrow("data-next", "Próxima foto", "M5 16h22M19 8l8 8-8 8")}
+    </div>
+    <div class="lb-copy">
+      <h2 data-lb-title></h2>
+      <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">Quero um parecido</a>
+      <a class="lb-prices" data-lb-prices>Ver preços</a>
+    </div>
+    <button class="lb-close" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button>
   </div>
-  <button class="lb-close" type="button" data-close>Fechar</button>
 </dialog>`;
 const beforeAfter = `<div class="ba" style="--x:50%">
     ${img({ file: "cachos-depois", alt: "Depois: cachos definidos com mechas loiras" }, { width: "(max-width:820px) 100vw, 40vw" })}
