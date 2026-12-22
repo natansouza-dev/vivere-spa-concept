@@ -153,9 +153,43 @@
 
   /* Catalog filter */
   const filters = $$("[data-filter]");
+  const grid = $(".cat-grid");
+  const looks = $$(".look");
+  const narrow = matchMedia("(max-width: 820px)");
+  const ratio = (l) => {
+    const m = l.querySelector("img, video");
+    return m.tagName === "VIDEO" ? 16 / 9 : m.getAttribute("height") / m.getAttribute("width");
+  };
+  // Fill the shortest column first, then CSS stretches the tiles so every column ends on the same line.
+  const layout = () => {
+    const visible = looks.filter((l) => !l.hidden);
+    const playing = $$("video", grid).filter((v) => !v.paused);
+    const arrange = (count) => {
+      const columns = Array.from({ length: Math.min(count, visible.length) }, () => ({ items: [], height: 0 }));
+      visible.forEach((l) => {
+        const shortest = columns.reduce((a, b) => (b.height < a.height - 0.01 ? b : a));
+        shortest.items.push(l);
+        shortest.height += ratio(l);
+      });
+      const heights = columns.map((c) => c.height);
+      return { columns, stretch: Math.max(...heights) / Math.min(...heights) };
+    };
+    // On wide screens, use three columns when four would crop the photos too much.
+    const options = (narrow.matches ? [2] : [4, 3]).map(arrange);
+    const best = options.find((o) => o.stretch < 1.25) ?? options.reduce((a, b) => (b.stretch < a.stretch ? b : a));
+    visible.forEach((l) => l.style.setProperty("--r", ratio(l)));
+    grid.classList.add("is-aligned");
+    grid.replaceChildren(...best.columns.map((c) => {
+      const el = document.createElement("div");
+      el.append(...c.items);
+      return el;
+    }));
+    playing.forEach((v) => { if (v.isConnected) v.play().catch(() => {}); });
+  };
   const applyFilter = (id) => {
     filters.forEach((f) => f.setAttribute("aria-pressed", f.dataset.filter === id));
-    $$(".cat-grid .look").forEach((l) => { l.hidden = id !== "todos" && l.dataset.area !== id; });
+    looks.forEach((l) => { l.hidden = id !== "todos" && l.dataset.area !== id; });
+    layout();
   };
   if (filters.length) {
     const fromHash = () => {
@@ -167,6 +201,7 @@
       applyFilter(f.dataset.filter);
     }));
     addEventListener("hashchange", fromHash);
+    narrow.addEventListener("change", layout);
     fromHash();
   }
 
@@ -186,10 +221,10 @@
       $("[data-lb-prices]").href = `${area}.html`;
     };
     const step = (n) => {
-      const list = $$(".look").filter((l) => !l.hidden);
+      const list = looks.filter((l) => !l.hidden);
       show(list[(list.indexOf(current) + n + list.length) % list.length]);
     };
-    $$(".look").forEach((l) => l.addEventListener("click", () => { show(l); box.showModal(); }));
+    looks.forEach((l) => l.addEventListener("click", () => { show(l); box.showModal(); }));
     $("[data-prev]").addEventListener("click", () => step(-1));
     $("[data-next]").addEventListener("click", () => step(1));
     $("[data-close]").addEventListener("click", () => box.close());
