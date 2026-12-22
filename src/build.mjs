@@ -10,18 +10,20 @@ const money = (v) => `R$\u00a0${v.toLocaleString("pt-BR")}`;
 const waLink = (text) => `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(text)}`;
 const defaultWa = waLink("Olá! Gostaria de agendar um horário na Vivere.");
 
-// Every photo is exported at 640px and up to 1280px wide. Dimensions come from the generated manifest.
+// Photos come from src/export_images.py: AVIF in several widths, WebP for older browsers.
 const sizes = JSON.parse(readFileSync(new URL("./images.json", import.meta.url)));
 const img = ({ file, alt, pos }, { eager = false, width = "50vw" } = {}) => {
   const [w, h] = sizes[file];
-  return `<img src="assets/img/${file}-640.webp" srcset="assets/img/${file}-640.webp 640w, assets/img/${file}.webp ${w}w" sizes="${width}" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  const path = `assets/img/${file}`;
+  const avif = [400, 640, 900].filter((x) => x < w).map((x) => `${path}-${x}.avif ${x}w`).concat(`${path}.avif ${w}w`).join(", ");
+  return `<picture><source type="image/avif" srcset="${avif}" sizes="${width}"><img src="${path}-640.webp" srcset="${path}-640.webp 640w, ${path}.webp ${w}w" sizes="${width}" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 };
 // Silent looping clip. The script loads it only when it gets near the screen.
 const clip = (name, label) =>
   `<video muted loop playsinline preload="none" poster="assets/img/${name}-640.webp" data-src="assets/video/${name}.mp4" aria-label="${label}"></video>`;
 
 const mirror = (i, cls = "", opts, label = "") =>
-  `<span class="mirror ${cls}"><span class="glass">${opts?.video ? clip(opts.video, i.alt) : img(i, { width: "30vw", ...opts })}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
+  `<span class="mirror ${cls}"><span class="glass">${opts?.video ? clip(opts.video, i.alt) : img(i, { width: "(max-width:820px) 54vw, 24vw", ...opts })}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
 const instagramUrl = `https://www.instagram.com/${b.instagram}/`;
@@ -54,7 +56,8 @@ const beforeAfter = `<div class="ba" style="--x:50%">
     <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois">
   </div>`;
 
-const monogram = `<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg>`;
+// An <img>, because Safari does not paint gradients from an external <use>.
+const monogram = `<img class="mono" src="assets/monogram.svg" width="44" height="44" alt="">`;
 const wordmark = `<span class="wm"><b>VIVERE</b><i>spa concept</i></span>`;
 
 const navItems = [["index", "Início"], ...services.map((s) => [s.slug, s.menu ?? s.title]), ["catalogo", "Catálogo"]];
@@ -86,6 +89,7 @@ function page({ slug, title, description, body }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("assets/styles.css")}">
 <script src="${asset("assets/script.js")}" defer></script>
 </head>

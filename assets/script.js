@@ -102,7 +102,7 @@
   const panels = $$(".panels > li");
   panels.forEach((li) => {
     const open = () => panels.forEach((x) => x.classList.toggle("open", x === li));
-    li.addEventListener("pointerenter", open);
+    li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(); });
     li.addEventListener("focusin", open);
   });
 
@@ -123,14 +123,18 @@
 
   /* Clips load and play only while they are near the screen. */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!calm && "IntersectionObserver" in window) {
+  const saveData = navigator.connection?.saveData;
+  if (!calm && !saveData && "IntersectionObserver" in window) {
     const vio = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) {
         if (!v.src) v.src = v.dataset.src;
         v.play().catch(() => { /* autoplay blocked: the poster stays */ });
       } else if (v.src) v.pause();
-    }), { rootMargin: "120px" });
-    $$("video[data-src]").forEach((v) => { v.muted = true; vio.observe(v); });
+    }), { threshold: 0.15 });
+    const start = () => $$("video[data-src]").forEach((v) => { v.muted = true; vio.observe(v); });
+    // Text and photos first: clips wait until the page has finished loading.
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
   }
 
   /* Opening hours, always in the spa's own time zone */
@@ -263,7 +267,12 @@
       const v = form.elements.day.value;
       return !!v && !hours[new Date(`${v}T12:00:00`).getDay()];
     };
-    form.elements.day.addEventListener("change", () => { dayNote.hidden = !closedDay(); });
+    const checkDay = () => {
+      dayNote.hidden = !closedDay();
+      form.elements.day.classList.toggle("has-date", !!form.elements.day.value);
+    };
+    form.elements.day.addEventListener("change", checkDay);
+    checkDay();
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));

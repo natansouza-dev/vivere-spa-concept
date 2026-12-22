@@ -11,7 +11,7 @@ A multi-page website proposal for Vivere Spa Concept, a beauty and wellness stud
 - **Catalog.** 27 photos and clips with filters by area, a lightbox and a WhatsApp request that names the chosen look.
 - **Live opening hours.** Open or closed status in the salon's own time zone; booking refuses closed days.
 - **Service picker.** Visitors tap the services they want, see the running total, and send a ready-made request over WhatsApp. The selection is kept between pages with `localStorage`. No backend and no personal data stored on a server.
-- **Accessible and light.** Large tap targets, keyboard support, reduced-motion support, self-hosted fonts, no runtime dependencies.
+- **Accessible and light.** Large tap targets, keyboard support, reduced-motion support, self-hosted fonts, no runtime dependencies. Photos in AVIF with WebP fallback.
 
 ## Structure
 
@@ -20,6 +20,7 @@ A multi-page website proposal for Vivere Spa Concept, a beauty and wellness stud
 | `src/content.mjs` | Services, prices, opening hours, contact details and catalog |
 | `src/images.json` | Image dimensions, by file name |
 | `src/build.mjs` | Generates the HTML pages at the repository root |
+| `src/export_images.py` | Exports photos for the site |
 | `assets/` | Styles, script, fonts, images and video clips |
 
 ## Editing
@@ -31,7 +32,9 @@ node src/build.mjs
 python3 -m http.server 8000
 ```
 
-Each photo needs two files in `assets/img`: `name.webp` (up to 1280px wide) and `name-640.webp`, plus its size in `src/images.json`.
+To add a photo, run `python3 src/export_images.py photo.png` (needs Pillow 11.3 or later). It writes AVIF in up to four widths, a WebP fallback and the size in `src/images.json`. Use the file name in `src/content.mjs`.
+
+Clips in `assets/video` are silent H.264 at 540px wide. They load only when visible, after the page is ready, and never when the visitor asked for reduced data or motion.
 
 Do not edit the generated `.html` files by hand.
 
