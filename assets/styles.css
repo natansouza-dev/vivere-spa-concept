@@ -412,8 +412,8 @@ address{font-style:normal}
   .lb-card{grid-template-columns:var(--w);border-radius:24px}
   .lb-stage{border-radius:24px 24px 0 0}
   .lb-copy{gap:8px;padding:18px 18px 10px}
-  .lb-copy h2{font-size:1.75rem}
-  .lb-copy .btn{width:100%}
+  .lb-copy h2{font-size:clamp(1.45rem,3.4vh,1.75rem)}
+  .lb-copy .btn{width:100%;padding-inline:8px;white-space:nowrap}
   .lb-prices{align-self:center}
   .lb-close{top:12px;right:12px}
   .foot-grid{grid-template-columns:minmax(0,1fr);gap:36px}
