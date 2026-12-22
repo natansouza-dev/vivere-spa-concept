@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar horário | Vivere Spa Concept</title>
+<meta name="description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
+<!-- Concept proposal: keep out of search engines until the business approves it. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24130d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agendar horário | Vivere Spa Concept">
+<meta property="og:description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
+<meta property="og:url" content="https://natansouza-dev.github.io/vivere-spa-concept/agendar.html">
+<meta property="og:image" content="https://natansouza-dev.github.io/vivere-spa-concept/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body class="p-agendar" data-page="agendar">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
+  <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a></nav>
+  <a class="btn btn-gold top-cta" href="agendar.html" aria-current="page">Agendar</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="conteudo">
+
+<section class="book">
+  <div class="book-form">
+    <h1>Agendar horário</h1>
+    <p class="lead">Preencha e envie. A Vivere responde no WhatsApp para confirmar o horário.</p>
+    <form id="booking" novalidate>
+      <fieldset>
+        <legend>Serviços escolhidos</legend>
+        <ul class="chosen" data-chosen></ul>
+        <p class="empty" data-empty>Você ainda não escolheu nenhum serviço. Pode escolher aqui embaixo ou só contar o que quer na mensagem.</p>
+        <div class="areas"><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a></div>
+      </fieldset>
+      <label>Seu nome<input name="name" autocomplete="given-name" required></label>
+      <p class="err" id="name-err" hidden>Escreva seu nome para a Vivere saber quem está chamando.</p>
+      <label>Melhor dia <em>opcional</em><input name="day" type="date"></label>
+      <fieldset class="periods">
+        <legend>Período</legend>
+        <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
+      </fieldset>
+      <label>Mensagem <em>opcional</em><textarea name="note" rows="3"></textarea></label>
+      <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+  <aside class="book-side">
+    <span class="mirror big"><span class="glass"><img src="assets/img/unhas-rose.webp" width="900" height="1482" alt="Mão com unhas em tom rosé e uma unha com brilho" style="object-position:60% 50%" fetchpriority="high" decoding="async"></span></span>
+    <address><b>R. Yokoama, 22</b><br>Vila Palmira, Campo Grande, MS<br><a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
+  </aside>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-brand"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg><span class="wm"><b>VIVERE</b><i>spa concept</i></span></div>
+  <address>
+    <a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">R. Yokoama, 22<br>Vila Palmira, Campo Grande, MS</a>
+    <a href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a>
+    
+  </address>
+  <nav aria-label="Rodapé"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="agendar.html">Agendar</a></nav>
+  <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
+</footer>
+
+</body>
+</html>
