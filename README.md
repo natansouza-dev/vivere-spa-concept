@@ -34,7 +34,7 @@ python3 -m http.server 8000
 
 To add a photo, run `python3 src/export_images.py photo.png` (needs Pillow 11.3 or later). It writes AVIF in up to four widths, a WebP fallback and the size in `src/images.json`. Use the file name in `src/content.mjs`.
 
-Clips in `assets/video` are silent H.264 at 540px wide. They load only when visible, after the page is ready, and never when the visitor asked for reduced data or motion.
+Clips in `assets/video` are silent H.264 at 540px wide, laid over a photo with the same name. They load only when visible, after the page is ready, and never when the visitor asked for reduced data or motion. Android browsers that open videos in their own player (Xiaomi, UC, in-app browsers) keep the photo.
 
 Do not edit the generated `.html` files by hand.
 
