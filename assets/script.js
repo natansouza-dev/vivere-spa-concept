@@ -249,6 +249,17 @@
     const err = $("#name-err");
     form.elements.name.setAttribute("aria-describedby", "name-err");
     form.elements.name.addEventListener("input", () => { err.hidden = true; });
+    // One column: services, then details, then the send button. The nodes really move,
+    // so keyboard and screen reader order always match what is on the screen.
+    const oneColumn = matchMedia("(max-width: 1040px)");
+    const [fields, services, send] = ["[data-fields]", "[data-services]", "[data-send]"].map((s) => $(s));
+    const order = $(".order");
+    const place = () => {
+      if (oneColumn.matches) { fields.before(services); fields.after(send); } else order.append(services, send);
+    };
+    place();
+    oneColumn.addEventListener("change", place);
+
     // Keep what was typed while the visitor goes to another page to add a service.
     const DRAFT = "vivere:draft";
     try {
@@ -291,4 +302,5 @@
     });
   }
   render();
+  form?.removeAttribute("data-pending");
 })();

@@ -20,8 +20,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=b2dd7625">
-<script src="assets/script.js?v=b495fce8" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=83973179">
+<script src="assets/script.js?v=ff6d102d" defer></script>
 </head>
 <body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -29,15 +29,17 @@
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><img class="mono" src="assets/monogram.svg" width="44" height="44" alt=""><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
   <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="catalogo.html">Catálogo</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a></nav>
   <a class="round top-ig" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram da Vivere"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
-  <a class="btn btn-gold top-cta" href="agendar.html" aria-current="page">Agendar</a>
+
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
 </header>
 <main id="conteudo">
 
-<form class="book" id="booking" novalidate>
+<form class="book" id="booking" novalidate data-pending>
   <div class="book-form">
     <h1>Agendar horário</h1>
-    <p class="lead">A Vivere responde no WhatsApp para confirmar.</p>
+    <p class="lead">Preencha e envie. A Vivere confirma o horário pelo WhatsApp.</p>
+    <div class="fields" data-fields>
+    <h2 class="fields-title">Seus dados</h2>
     <div class="pair">
       <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
         <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
@@ -49,14 +51,20 @@
       <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
     </fieldset>
     <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
+    </div>
   </div>
   <section class="order">
     <div class="order-photo"><picture><source type="image/avif" srcset="assets/img/unhas-francesinha-400.avif 400w, assets/img/unhas-francesinha-640.avif 640w, assets/img/unhas-francesinha-900.avif 900w, assets/img/unhas-francesinha.avif 1280w" sizes="(max-width:1040px) 100vw, 480px"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="(max-width:1040px) 100vw, 480px" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:50% 72%" fetchpriority="high" decoding="async"></picture></div>
+    <div class="services" data-services>
     <h2>Serviços escolhidos</h2>
     <ul class="chosen" data-chosen tabindex="-1"></ul>
     <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
     <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
-    <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+    </div>
+    <div class="send" data-send>
+      <button class="btn btn-gold" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>Enviar pelo WhatsApp</button>
+      <p>O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p>
+    </div>
   </section>
 </form>
 <dialog class="picker" aria-labelledby="picker-title">
@@ -74,8 +82,7 @@
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-lead">
-      <p class="foot-call">Seu momento de cuidado começa aqui.</p>
-      <a class="btn btn-gold" href="agendar.html">Agendar horário</a>
+      <h2>Contato</h2>
       <div class="social">
         <a class="round" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
         <a class="round" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg></a>

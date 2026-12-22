@@ -63,6 +63,8 @@ const wordmark = `<span class="wm"><b>VIVERE</b><i>spa concept</i></span>`;
 const navItems = [["index", "Início"], ...services.map((s) => [s.slug, s.menu ?? s.title]), ["catalogo", "Catálogo"]];
 
 function page({ slug, title, description, body }) {
+  // The booking page has a single main button, the one that sends the request.
+  const booking = slug === "agendar";
   const href = (s) => (s === "index" ? "./" : `${s}.html`);
   const nav = navItems
     .map(([s, label]) => `<a href="${href(s)}"${s === slug ? ' aria-current="page"' : ""}>${label}</a>`)
@@ -99,7 +101,7 @@ function page({ slug, title, description, body }) {
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início">${monogram}${wordmark}</a>
   <nav id="menu" class="nav" aria-label="Principal">${nav}<a class="nav-wa" href="${defaultWa}" target="_blank" rel="noopener">WhatsApp ${b.phoneLabel}</a></nav>
   <a class="round top-ig" href="${instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram da Vivere">${icon("instagram")}</a>
-  <a class="btn btn-gold top-cta" href="agendar.html"${slug === "agendar" ? ' aria-current="page"' : ""}>Agendar</a>
+${booking ? "" : `<a class="btn btn-gold top-cta" href="agendar.html">Agendar</a>`}
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
 </header>
 <main id="conteudo">
@@ -108,8 +110,8 @@ ${body}
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-lead">
-      <p class="foot-call">Seu momento de cuidado começa aqui.</p>
-      <a class="btn btn-gold" href="agendar.html">Agendar horário</a>
+      ${booking ? "<h2>Contato</h2>" : `<p class="foot-call">Seu momento de cuidado começa aqui.</p>
+      <a class="btn btn-gold" href="agendar.html">Agendar horário</a>`}
       <div class="social">
         <a class="round" href="${instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram">${icon("instagram")}</a>
         <a class="round" href="${defaultWa}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("whatsapp")}</a>
@@ -291,10 +293,12 @@ page({
   title: "Agendar horário | Vivere Spa Concept",
   description: "Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.",
   body: `
-<form class="book" id="booking" novalidate>
+<form class="book" id="booking" novalidate data-pending>
   <div class="book-form">
     <h1>Agendar horário</h1>
-    <p class="lead">A Vivere responde no WhatsApp para confirmar.</p>
+    <p class="lead">Preencha e envie. A Vivere confirma o horário pelo WhatsApp.</p>
+    <div class="fields" data-fields>
+    <h2 class="fields-title">Seus dados</h2>
     <div class="pair">
       <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
         <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
@@ -306,14 +310,20 @@ page({
       ${["Qualquer horário", "Manhã", "Tarde"].map((p, i) => `<label><input type="radio" name="period" value="${p}"${i ? "" : " checked"}><span>${p}</span></label>`).join("")}
     </fieldset>
     <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
+    </div>
   </div>
   <section class="order">
     <div class="order-photo">${img({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "50% 72%" }, { eager: true, width: "(max-width:1040px) 100vw, 480px" })}</div>
+    <div class="services" data-services>
     <h2>Serviços escolhidos</h2>
     <ul class="chosen" data-chosen tabindex="-1"></ul>
     <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
     <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
-    <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp</button>
+    </div>
+    <div class="send" data-send>
+      <button class="btn btn-gold" type="submit">${icon("whatsapp")}Enviar pelo WhatsApp</button>
+      <p>O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p>
+    </div>
   </section>
 </form>
 <dialog class="picker" aria-labelledby="picker-title">
