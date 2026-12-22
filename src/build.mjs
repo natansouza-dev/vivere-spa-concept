@@ -304,8 +304,8 @@ page({
     </fieldset>
     <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
   </div>
-  ${mirror({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "72% 50%" }, "book-mirror", { eager: true })}
   <section class="order">
+    <div class="order-photo">${img({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "50% 72%" }, { eager: true, width: "(max-width:1040px) 100vw, 480px" })}</div>
     <h2>Serviços escolhidos</h2>
     <ul class="chosen" data-chosen tabindex="-1"></ul>
     <p class="empty" data-empty>Nenhum serviço ainda. Escolha uma área ou conte o que quer na mensagem.</p>
