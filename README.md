@@ -37,4 +37,4 @@ Do not edit the generated `.html` files by hand.
 
 ## Credits
 
-Photos, logo and prices belong to Vivere Spa Concept. Fonts: Italiana and Albert Sans (SIL Open Font License). Instagram and WhatsApp icons: Simple Icons (CC0).
+Photos, logo and prices belong to Vivere Spa Concept, except the illustrative waxing photo (`depilacao-cera`). Fonts: Italiana and Albert Sans (SIL Open Font License). Instagram and WhatsApp icons: Simple Icons (CC0).

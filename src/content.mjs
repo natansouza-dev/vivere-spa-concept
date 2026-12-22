@@ -120,7 +120,7 @@ export const services = [
     teaser: "Rosto, corpo, pernas e virilha",
     title: "Depilação",
     summary: "Rosto, corpo, pernas e virilha.",
-    image: { file: "orquidea", alt: "Vaso branco com orquídea amarela na recepção do spa" },
+    image: { file: "depilacao-cera", alt: "Pote de cera morna com espátula de madeira e flores brancas", pos: "46% 60%" },
     groups: [
       ["Rosto", [
         ["Buço", 15],
