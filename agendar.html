@@ -19,14 +19,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=40d31b38">
-<script src="assets/script.js?v=003b2b0f" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=838bcf95">
+<script src="assets/script.js?v=e6fc1519" defer></script>
 </head>
-<body class="p-agendar l-agendar" data-page="agendar">
+<body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="top">
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
-  <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a></nav>
+  <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="catalogo.html">Catálogo</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a></nav>
+  <a class="round top-ig" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram da Vivere"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
   <a class="btn btn-gold top-cta" href="agendar.html" aria-current="page">Agendar</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -45,7 +46,8 @@
       </fieldset>
       <label>Seu nome<input name="name" autocomplete="given-name" required></label>
       <p class="err" id="name-err" hidden>Escreva seu nome para a Vivere saber quem está chamando.</p>
-      <label>Melhor dia <em>opcional</em><input name="day" type="date"></label>
+      <label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
+      <p class="err" id="day-note" aria-live="polite" hidden>A Vivere não abre nesse dia. Escolha de terça a sábado.</p>
       <fieldset class="periods">
         <legend>Período</legend>
         <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
@@ -55,21 +57,41 @@
     </form>
   </div>
   <aside class="book-side">
-    <span class="mirror big"><span class="glass"><img src="assets/img/unhas-rose.webp" width="900" height="1482" alt="Mão com unhas em tom rosé e uma unha com brilho" style="object-position:60% 50%" fetchpriority="high" decoding="async"></span></span>
-    <address><b>R. Yokoama, 22</b><br>Vila Palmira, Campo Grande, MS<br><a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
+    <span class="mirror big"><span class="glass"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="30vw" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:72% 50%" fetchpriority="high" decoding="async"></span></span>
+    <address><b>R. Yokoama, 22</b><br>Vila Palmira, Campo Grande, MS<br><a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
+    <div class="hours">
+      <p class="status" data-status hidden></p>
+      <dl><div data-day="1"><dt>Segunda</dt><dd>Fechado</dd></div><div data-day="2"><dt>Terça</dt><dd>08:30 às 18:00</dd></div><div data-day="3"><dt>Quarta</dt><dd>08:30 às 18:00</dd></div><div data-day="4"><dt>Quinta</dt><dd>08:30 às 18:00</dd></div><div data-day="5"><dt>Sexta</dt><dd>08:30 às 18:00</dd></div><div data-day="6"><dt>Sábado</dt><dd>08:00 às 18:00</dd></div><div data-day="0"><dt>Domingo</dt><dd>Fechado</dd></div></dl>
+    </div>
   </aside>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot-brand"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg><span class="wm"><b>VIVERE</b><i>spa concept</i></span></div>
-  <address>
-    <a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">R. Yokoama, 22<br>Vila Palmira, Campo Grande, MS</a>
-    <a href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a>
-    
-  </address>
-  <nav aria-label="Rodapé"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="agendar.html">Agendar</a></nav>
+  <div class="foot-grid">
+    <div class="foot-lead">
+      <p class="foot-call">Seu momento de cuidado começa aqui.</p>
+      <a class="btn btn-gold" href="agendar.html">Agendar horário</a>
+      <div class="social">
+        <a class="round" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+        <a class="round" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg></a>
+        <a class="handle" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener">@vivere.spaconcept</a>
+      </div>
+    </div>
+    <section><h2>Horários</h2><div class="hours">
+      <p class="status" data-status hidden></p>
+      <dl><div data-day="1"><dt>Segunda</dt><dd>Fechado</dd></div><div data-day="2"><dt>Terça</dt><dd>08:30 às 18:00</dd></div><div data-day="3"><dt>Quarta</dt><dd>08:30 às 18:00</dd></div><div data-day="4"><dt>Quinta</dt><dd>08:30 às 18:00</dd></div><div data-day="5"><dt>Sexta</dt><dd>08:30 às 18:00</dd></div><div data-day="6"><dt>Sábado</dt><dd>08:00 às 18:00</dd></div><div data-day="0"><dt>Domingo</dt><dd>Fechado</dd></div></dl>
+    </div></section>
+    <section><h2>Endereço</h2>
+      <address>R. Yokoama, 22<br>Vila Palmira, Campo Grande, MS</address>
+      <a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      <a href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">(67) 99244-1397</a>
+    </section>
+    <nav aria-label="Rodapé"><h2>Páginas</h2><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Olhar</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Estética</a><a href="catalogo.html">Catálogo</a></nav>
+  </div>
+  <p class="foot-word" aria-hidden="true">VIVERE</p>
   <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
 </footer>
+
 
 </body>
 </html>

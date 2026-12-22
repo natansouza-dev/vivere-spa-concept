@@ -1,7 +1,7 @@
 // Generates the static pages at the repository root. Run: node src/build.mjs
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { business as b, services } from "./content.mjs";
+import { business as b, looks, services } from "./content.mjs";
 
 // Content hash in the URL, so visitors never get a stale stylesheet or script after a deploy.
 const asset = (path) => `${path}?v=${createHash("sha1").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex").slice(0, 8)}`;
@@ -10,16 +10,54 @@ const money = (v) => `R$\u00a0${v.toLocaleString("pt-BR")}`;
 const waLink = (text) => `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(text)}`;
 const defaultWa = waLink("Olá! Gostaria de agendar um horário na Vivere.");
 
-const img = (i, { eager = false, sizes = "" } = {}) =>
-  `<img src="assets/img/${i.file}.webp" width="${i.w}" height="${i.h}" alt="${i.alt}"${i.pos ? ` style="object-position:${i.pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+// Every photo is exported at 640px and up to 1280px wide. Dimensions come from the generated manifest.
+const sizes = JSON.parse(readFileSync(new URL("./images.json", import.meta.url)));
+const img = ({ file, alt, pos }, { eager = false, width = "50vw" } = {}) => {
+  const [w, h] = sizes[file];
+  return `<img src="assets/img/${file}-640.webp" srcset="assets/img/${file}-640.webp 640w, assets/img/${file}.webp ${w}w" sizes="${width}" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+};
+// Silent looping clip. The script loads it only when it gets near the screen.
+const clip = (name, label) =>
+  `<video muted loop playsinline preload="none" poster="assets/img/${name}-640.webp" data-src="assets/video/${name}.mp4" aria-label="${label}"></video>`;
 
 const mirror = (i, cls = "", opts, label = "") =>
-  `<span class="mirror ${cls}"><span class="glass">${img(i, opts)}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
+  `<span class="mirror ${cls}"><span class="glass">${opts?.video ? clip(opts.video, i.alt) : img(i, { width: "30vw", ...opts })}</span>${label ? `<span class="label">${label}</span>` : ""}</span>`;
+
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
+const instagramUrl = `https://www.instagram.com/${b.instagram}/`;
+
+const dayNames = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+const hoursTable = () => `<div class="hours">
+      <p class="status" data-status hidden></p>
+      <dl>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<div data-day="${d}"><dt>${dayNames[d]}</dt><dd>${b.hours[d] ? b.hours[d].join(" às ") : "Fechado"}</dd></div>`).join("")}</dl>
+    </div>`;
+
+const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-full="assets/img/${l.file}.webp"${l.video ? ` data-video="assets/video/${l.video}.mp4"` : ""}>
+      ${l.video ? clip(l.video, l.title) : img({ file: l.file, alt: "" }, { width })}
+      <span>${l.title}</span>
+    </button>`;
+const lightbox = `<dialog class="lightbox" aria-label="Foto do catálogo">
+  <div class="lb-stage" data-stage></div>
+  <div class="lb-copy">
+    <h2 data-lb-title></h2>
+    <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">Quero um parecido</a>
+    <a class="lb-prices" data-lb-prices>Ver preços</a>
+    <div class="lb-nav"><button type="button" data-prev>Anterior</button><button type="button" data-next>Próxima</button></div>
+  </div>
+  <button class="lb-close" type="button" data-close>Fechar</button>
+</dialog>`;
+const beforeAfter = `<div class="ba" style="--x:50%">
+    ${img({ file: "cachos-depois", alt: "Depois: cachos definidos com mechas loiras" }, { width: "(max-width:820px) 100vw, 40vw" })}
+    <div class="ba-before">${img({ file: "cachos-antes", alt: "Antes: cabelo cacheado escuro, sem mechas" }, { width: "(max-width:820px) 100vw, 40vw" })}</div>
+    <span class="ba-tag l">Antes</span><span class="ba-tag r">Depois</span>
+    <i class="ba-line" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois">
+  </div>`;
 
 const monogram = `<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/monogram.svg#vv"/></svg>`;
 const wordmark = `<span class="wm"><b>VIVERE</b><i>spa concept</i></span>`;
 
-const navItems = [["index", "Início"], ...services.map((s) => [s.slug, s.menu ?? s.title])];
+const navItems = [["index", "Início"], ...services.map((s) => [s.slug, s.menu ?? s.title]), ["catalogo", "Catálogo"]];
 
 function page({ slug, title, description, body }) {
   const href = (s) => (s === "index" ? "./" : `${s}.html`);
@@ -51,11 +89,12 @@ function page({ slug, title, description, body }) {
 <link rel="stylesheet" href="${asset("assets/styles.css")}">
 <script src="${asset("assets/script.js")}" defer></script>
 </head>
-<body class="p-${slug} l-${slug}" data-page="${slug}">
+<body class="p-${slug} l-${slug}" data-page="${slug}" data-hours='${JSON.stringify(b.hours)}'>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="top">
   <a class="brand" href="./" aria-label="Vivere Spa Concept, início">${monogram}${wordmark}</a>
   <nav id="menu" class="nav" aria-label="Principal">${nav}<a class="nav-wa" href="${defaultWa}" target="_blank" rel="noopener">WhatsApp ${b.phoneLabel}</a></nav>
+  <a class="round top-ig" href="${instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram da Vivere">${icon("instagram")}</a>
   <a class="btn btn-gold top-cta" href="agendar.html"${slug === "agendar" ? ' aria-current="page"' : ""}>Agendar</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -63,16 +102,29 @@ function page({ slug, title, description, body }) {
 ${body}
 </main>
 <footer class="foot">
-  <div class="foot-brand">${monogram}${wordmark}</div>
-  <address>
-    <a href="${b.maps}" target="_blank" rel="noopener">${b.street}<br>${b.district}</a>
-    <a href="${defaultWa}" target="_blank" rel="noopener">WhatsApp ${b.phoneLabel}</a>
-    ${b.instagram ? `<a href="https://www.instagram.com/${b.instagram}/" target="_blank" rel="noopener">Instagram @${b.instagram}</a>` : ""}
-  </address>
-  <nav aria-label="Rodapé">${nav}<a href="agendar.html">Agendar</a></nav>
+  <div class="foot-grid">
+    <div class="foot-lead">
+      <p class="foot-call">Seu momento de cuidado começa aqui.</p>
+      <a class="btn btn-gold" href="agendar.html">Agendar horário</a>
+      <div class="social">
+        <a class="round" href="${instagramUrl}" target="_blank" rel="noopener" aria-label="Instagram">${icon("instagram")}</a>
+        <a class="round" href="${defaultWa}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("whatsapp")}</a>
+        <a class="handle" href="${instagramUrl}" target="_blank" rel="noopener">@${b.instagram}</a>
+      </div>
+    </div>
+    <section><h2>Horários</h2>${hoursTable()}</section>
+    <section><h2>Endereço</h2>
+      <address>${b.street}<br>${b.district}</address>
+      <a href="${b.maps}" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      <a href="${defaultWa}" target="_blank" rel="noopener">${b.phoneLabel}</a>
+    </section>
+    <nav aria-label="Rodapé"><h2>Páginas</h2>${nav}</nav>
+  </div>
+  <p class="foot-word" aria-hidden="true">VIVERE</p>
   <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
 </footer>
 ${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Continuar</b></a>`}
+${body.includes('class="look"') ? lightbox : ""}
 </body>
 </html>
 `;
@@ -81,8 +133,8 @@ ${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span da
 
 /* ---------- Home ---------- */
 const by = Object.fromEntries(services.map((s) => [s.slug, s]));
-const heroMirror = (s, cls) =>
-  `<a class="stand ${cls}" href="${s.slug}.html">${mirror(s.image, "", { eager: true }, s.menu ?? s.title)}</a>`;
+const heroMirror = (s, cls, opts = {}) =>
+  `<a class="stand ${cls}" href="${s.slug}.html">${mirror(s.image, "", { eager: true, ...opts }, s.menu ?? s.title)}</a>`;
 
 page({
   slug: "index",
@@ -100,8 +152,8 @@ page({
   </div>
   <div class="stands">
     ${heroMirror(by.unhas, "s2")}
-    ${heroMirror(by.cabelo, "s1")}
-    ${heroMirror(by.estetica, "s3")}
+    ${heroMirror(by.cabelo, "s1", { video: "castanho-ondas" })}
+    ${heroMirror(by.olhar, "s3")}
   </div>
 </section>
 
@@ -109,7 +161,7 @@ page({
   <h2>Serviços e preços</h2>
   <ul class="panels">
     ${services.map((s, i) => `<li class="l-${s.slug}${i ? "" : " open"}"><a class="panel" href="${s.slug}.html">
-      ${img(s.image)}
+      ${s.video ? clip(s.video, "") : img(s.image, { width: "(max-width:820px) 100vw, 42vw" })}
       <span class="panel-copy">
         <span class="panel-name">${s.title}</span>
         <span class="panel-more"><span>${s.teaser}</span><b>Ver preços</b></span>
@@ -118,13 +170,29 @@ page({
   </ul>
 </section>
 
+<section class="change">
+  ${beforeAfter}
+  <div class="change-copy">
+    <h2>Antes e depois</h2>
+    <p>Mechas loiras em cabelo cacheado, feitas na Vivere. Arraste a linha para comparar.</p>
+    <a class="btn btn-gold" href="cabelo.html#g2">Ver preços de mechas</a>
+  </div>
+</section>
+
+<section class="teaser">
+  <div class="teaser-head"><h2>Catálogo de trabalhos</h2><a href="catalogo.html">Ver catálogo completo</a></div>
+  <div class="teaser-row">
+    ${["unhas-onca", "loiro-sereia", "maquiagem-olhar", "unhas-azul-dourado", "penteado-tranca-coque"].map((f) => lookButton(looks.find((l) => l.file === f), "(max-width:820px) 60vw, 20vw")).join("\n    ")}
+  </div>
+</section>
+
 <section class="space">
-  <figure class="space-wide"><img src="assets/img/lavatorio.webp" width="1117" height="898" alt="Lavatórios e poltronas claras em frente à estante de produtos" loading="lazy" decoding="async"></figure>
   <div class="space-copy">
     <h2>Conheça o espaço</h2>
     <p>Lavatórios com poltronas reclináveis, espelhos iluminados e prateleiras de esmaltes para você escolher a cor.</p>
   </div>
-  ${mirror({ file: "espelhos", w: 900, h: 1482, alt: "Espelhos ovais iluminados e cadeiras do salão" }, "space-mirror")}
+  <figure class="space-wide">${img({ file: "lavatorio", alt: "Lavatórios e poltronas claras em frente à estante de produtos" }, { width: "(max-width:820px) 100vw, 45vw" })}</figure>
+  ${mirror({ file: "espelhos", alt: "Espelhos ovais iluminados e cadeiras do salão" }, "space-mirror")}
 </section>
 
 <section class="how">
@@ -146,10 +214,12 @@ page({
 </section>
 
 <section class="place">
-  <img src="assets/img/fachada.webp" width="1690" height="871" alt="Fachada da Vivere Spa Concept com vagas de estacionamento na frente" loading="lazy" decoding="async">
+  ${img({ file: "fachada", alt: "Fachada da Vivere Spa Concept com vagas de estacionamento na frente" }, { width: "(max-width:820px) 100vw, 60vw" })}
   <div class="place-copy">
     <h2>Onde fica</h2>
     <p>${b.street}<br>${b.district}</p>
+    <p>Terça a sexta, 08:30 às 18:00.<br>Sábado, 08:00 às 18:00.</p>
+    <p class="status" data-status hidden></p>
     <p>Vagas para estacionar na frente.</p>
     <a class="btn btn-gold" href="${b.maps}" target="_blank" rel="noopener">Abrir no Google Maps</a>
   </div>
@@ -171,7 +241,7 @@ services.forEach((s, n) => {
     description: `${s.summary} Veja os preços e agende pelo WhatsApp na Vivere, em Campo Grande.`,
     body: `
 <section class="studio l-${s.slug}">
-  <div class="studio-mirror">${mirror(s.image, "big", { eager: true })}</div>
+  <div class="studio-mirror">${mirror(s.image, "big", { eager: true, video: s.video })}</div>
   <div class="studio-menu">
     <h1>${s.title}</h1>
     <p class="intro">${s.tagline ?? s.summary}</p>
@@ -184,9 +254,32 @@ services.forEach((s, n) => {
     ${s.onRequest ? `<p class="ask"><b>Também fazemos:</b> ${s.onRequest}. <a href="${waLink(`Olá! Gostaria de saber o valor de: ${s.onRequest}.`)}" target="_blank" rel="noopener">Consulte o valor no WhatsApp</a></p>` : ""}
   </div>
 </section>
-${s.detail ? `<figure class="detail l-${s.slug}">${mirror(s.detail)}<figcaption>${s.detail.caption}</figcaption></figure>` : ""}
+${s.slug === "cabelo" ? `<section class="change">${beforeAfter}<div class="change-copy"><h2>Antes e depois</h2><p>Mechas loiras em cabelo cacheado, feitas na Vivere. Arraste a linha para comparar.</p></div></section>` : ""}
+${looks.some((l) => l.area === s.slug) ? `<section class="teaser">
+  <div class="teaser-head"><h2>Trabalhos feitos</h2><a href="catalogo.html#${s.slug}">Ver todos no catálogo</a></div>
+  <div class="teaser-row">${looks.filter((l) => l.area === s.slug).slice(0, 5).map((l) => lookButton(l, "(max-width:820px) 60vw, 20vw")).join("")}</div>
+</section>` : ""}
 <a class="next l-${next.slug}" href="${next.slug}.html"><small>Ver também</small><span>${next.title}</span></a>`,
   });
+});
+
+/* ---------- Catalog ---------- */
+const areas = [["todos", "Todos"], ["cabelo", "Cabelo"], ["unhas", "Unhas"], ["olhar", "Olhar e maquiagem"]];
+page({
+  slug: "catalogo",
+  title: "Catálogo de trabalhos | Vivere Spa Concept",
+  description: "Fotos e vídeos de cabelo, unhas, sobrancelhas e maquiagem feitos na Vivere, em Campo Grande.",
+  body: `
+<section class="cat">
+  <div class="cat-head">
+    <h1>Catálogo</h1>
+    <p>Toque em uma foto para ver de perto e pedir um trabalho parecido.</p>
+    <div class="filters" role="group" aria-label="Filtrar catálogo">${areas.map(([id, label], i) => `<button type="button" data-filter="${id}" aria-pressed="${!i}">${label}</button>`).join("")}</div>
+  </div>
+  <div class="cat-grid">
+    ${looks.map((l) => lookButton(l, "(max-width:820px) 50vw, 25vw")).join("\n    ")}
+  </div>
+</section>`,
 });
 
 /* ---------- Booking ---------- */
@@ -208,7 +301,8 @@ page({
       </fieldset>
       <label>Seu nome<input name="name" autocomplete="given-name" required></label>
       <p class="err" id="name-err" hidden>Escreva seu nome para a Vivere saber quem está chamando.</p>
-      <label>Melhor dia <em>opcional</em><input name="day" type="date"></label>
+      <label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
+      <p class="err" id="day-note" aria-live="polite" hidden>A Vivere não abre nesse dia. Escolha de terça a sábado.</p>
       <fieldset class="periods">
         <legend>Período</legend>
         ${["Qualquer horário", "Manhã", "Tarde"].map((p, i) => `<label><input type="radio" name="period" value="${p}"${i ? "" : " checked"}><span>${p}</span></label>`).join("")}
@@ -218,9 +312,10 @@ page({
     </form>
   </div>
   <aside class="book-side">
-    ${mirror({ file: "unhas-rose", w: 900, h: 1482, alt: "Mão com unhas em tom rosé e uma unha com brilho", pos: "60% 50%" }, "big", { eager: true })}
+    ${mirror({ file: "unhas-francesinha", alt: "Mãos com francesinha perolada e anel dourado", pos: "72% 50%" }, "big", { eager: true })}
     <address><b>${b.street}</b><br>${b.district}<br><a href="${b.maps}" target="_blank" rel="noopener">Abrir no Google Maps</a></address>
+    ${hoursTable()}
   </aside>
 </section>`,
 });
-console.log("Built", services.length + 2, "pages");
+console.log("Built", services.length + 3, "pages");

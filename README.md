@@ -7,7 +7,9 @@ A multi-page website proposal for Vivere Spa Concept, a beauty and wellness stud
 ## Highlights
 
 - **Its own visual identity.** The salon's backlit oval mirrors became the frame for every photo, and they switch on as you scroll. Each service area has its own light color.
-- **Seven pages.** Home, five service areas with full prices, and booking.
+- **Eight pages.** Home, five service areas with full prices, a catalog and booking.
+- **Catalog.** 27 photos and clips with filters by area, a lightbox and a WhatsApp request that names the chosen look.
+- **Live opening hours.** Open or closed status in the salon's own time zone; booking refuses closed days.
 - **Service picker.** Visitors tap the services they want, see the running total, and send a ready-made request over WhatsApp. The selection is kept between pages with `localStorage`. No backend and no personal data stored on a server.
 - **Accessible and light.** Large tap targets, keyboard support, reduced-motion support, self-hosted fonts, no runtime dependencies.
 
@@ -15,9 +17,10 @@ A multi-page website proposal for Vivere Spa Concept, a beauty and wellness stud
 
 | Path | Purpose |
 | --- | --- |
-| `src/content.mjs` | Services, prices and contact details |
+| `src/content.mjs` | Services, prices, opening hours, contact details and catalog |
+| `src/images.json` | Image dimensions, by file name |
 | `src/build.mjs` | Generates the HTML pages at the repository root |
-| `assets/` | Styles, script, fonts and images |
+| `assets/` | Styles, script, fonts, images and video clips |
 
 ## Editing
 
@@ -28,8 +31,10 @@ node src/build.mjs
 python3 -m http.server 8000
 ```
 
+Each photo needs two files in `assets/img`: `name.webp` (up to 1280px wide) and `name-640.webp`, plus its size in `src/images.json`.
+
 Do not edit the generated `.html` files by hand.
 
 ## Credits
 
-Photos, logo and prices belong to Vivere Spa Concept. Fonts: Italiana and Albert Sans (SIL Open Font License).
+Photos, logo and prices belong to Vivere Spa Concept. Fonts: Italiana and Albert Sans (SIL Open Font License). Instagram and WhatsApp icons: Simple Icons (CC0).

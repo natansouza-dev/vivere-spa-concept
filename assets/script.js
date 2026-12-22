@@ -86,7 +86,7 @@
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); burger.focus(); }
   });
-  matchMedia("(min-width: 1080px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(min-width: 1240px)").addEventListener("change", () => setMenu(false));
 
   /* Mirrors switch on when they enter the screen. */
   const mirrors = $$(".mirror");
@@ -120,6 +120,87 @@
     });
   }
 
+  /* Clips load and play only while they are near the screen. */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().catch(() => { /* autoplay blocked: the poster stays */ });
+      } else if (v.src) v.pause();
+    }), { rootMargin: "120px" });
+    $$("video[data-src]").forEach((v) => { v.muted = true; vio.observe(v); });
+  }
+
+  /* Opening hours, always in the spa's own time zone */
+  const hours = JSON.parse(document.body.dataset.hours);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Campo_Grande", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+  const clock = `${parts.hour}:${parts.minute}`;
+  const slot = hours[today];
+  const isOpen = !!slot && clock >= slot[0] && clock < slot[1];
+  $$("[data-status]").forEach((el) => {
+    el.hidden = false;
+    el.classList.toggle("is-open", isOpen);
+    el.textContent = isOpen ? `Aberto agora, até ${slot[1]}` : "Fechado agora";
+  });
+  $$(`[data-day="${today}"]`).forEach((el) => el.classList.add("today"));
+
+  /* Before and after */
+  $$(".ba input").forEach((r) => r.addEventListener("input", () => r.parentElement.style.setProperty("--x", `${r.value}%`)));
+
+  /* Catalog filter */
+  const filters = $$("[data-filter]");
+  const applyFilter = (id) => {
+    filters.forEach((f) => f.setAttribute("aria-pressed", f.dataset.filter === id));
+    $$(".cat-grid .look").forEach((l) => { l.hidden = id !== "todos" && l.dataset.area !== id; });
+  };
+  if (filters.length) {
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      applyFilter(filters.some((f) => f.dataset.filter === id) ? id : "todos");
+    };
+    filters.forEach((f) => f.addEventListener("click", () => {
+      history.replaceState(null, "", f.dataset.filter === "todos" ? location.pathname : `#${f.dataset.filter}`);
+      applyFilter(f.dataset.filter);
+    }));
+    addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
+  /* Lightbox */
+  const box = $(".lightbox");
+  if (box) {
+    let current = null;
+    const show = (look) => {
+      current = look;
+      const { full, video, title, area } = look.dataset;
+      const media = document.createElement(video ? "video" : "img");
+      if (video) Object.assign(media, { src: video, poster: full, muted: true, loop: true, playsInline: true, autoplay: !calm, controls: calm });
+      else Object.assign(media, { src: full, alt: title });
+      $("[data-stage]").replaceChildren(media);
+      $("[data-lb-title]").textContent = title;
+      $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Vi no catálogo do site o trabalho "${title}" e quero um parecido. Pode me ajudar?`)}`;
+      $("[data-lb-prices]").href = `${area}.html`;
+    };
+    const step = (n) => {
+      const list = $$(".look").filter((l) => !l.hidden);
+      show(list[(list.indexOf(current) + n + list.length) % list.length]);
+    };
+    $$(".look").forEach((l) => l.addEventListener("click", () => { show(l); box.showModal(); }));
+    $("[data-prev]").addEventListener("click", () => step(-1));
+    $("[data-next]").addEventListener("click", () => step(1));
+    $("[data-close]").addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+    box.addEventListener("close", () => { $("[data-stage]").replaceChildren(); current?.focus(); });
+  }
+
   /* Booking form */
   const form = $("#booking");
   if (form) {
@@ -128,10 +209,17 @@
     const err = $("#name-err");
     form.elements.name.setAttribute("aria-describedby", "name-err");
     form.elements.name.addEventListener("input", () => { err.hidden = true; });
+    const dayNote = $("#day-note");
+    const closedDay = () => {
+      const v = form.elements.day.value;
+      return !!v && !hours[new Date(`${v}T12:00:00`).getDay()];
+    };
+    form.elements.day.addEventListener("change", () => { dayNote.hidden = !closedDay(); });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       if (!f.name.trim()) { err.hidden = false; form.elements.name.focus(); return; }
+      if (closedDay()) { dayNote.hidden = false; form.elements.day.focus(); return; }
       const list = load();
       const lines = [`Olá! Meu nome é ${f.name.trim()} e gostaria de agendar um horário na Vivere.`];
       if (list.length) {

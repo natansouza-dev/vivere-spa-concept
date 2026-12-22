@@ -6,10 +6,11 @@ export const business = {
   phoneLabel: "(67) 99244-1397",
   whatsapp: "5567992441397",
   street: "R. Yokoama, 22",
-  district: "Vila Palmira, Campo Grande, MS",
+  district: "Vila Palmira, Campo\u00a0Grande,\u00a0MS",
   maps: "https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS",
-  // The storefront and the catalog show different handles. Fill in once confirmed.
-  instagram: "",
+  instagram: "vivere.spaconcept",
+  // Index 0 is Sunday. null means closed.
+  hours: [null, null, ["08:30", "18:00"], ["08:30", "18:00"], ["08:30", "18:00"], ["08:30", "18:00"], ["08:00", "18:00"]],
   siteUrl: "https://natansouza-dev.github.io/vivere-spa-concept/",
 };
 
@@ -21,8 +22,7 @@ export const services = [
     teaser: "Corte, cor, tratamentos e penteados",
     title: "Cabelo",
     summary: "Cortes, tratamentos, coloração e finalização.",
-    image: { file: "penteado-semi-preso", w: 808, h: 1207, alt: "Penteado semi preso em cabelo com mechas loiras e ondas" },
-    detail: { file: "penteado-tranca", w: 900, h: 1482, alt: "Penteado preso com trança lateral e coque baixo", caption: "Penteado com trança e coque" },
+    image: { file: "cabelo-ruivo-ondas", alt: "Cabelo ruivo iluminado com ondas largas", pos: "56% 50%" },
     groups: [
       ["Corte e finalização", [
         ["Corte", 150],
@@ -60,8 +60,7 @@ export const services = [
     teaser: "Manicure, pedicure, gel e spa dos pés",
     title: "Unhas",
     summary: "Cuidados e beleza para mãos e pés.",
-    image: { file: "unhas-vinho", w: 900, h: 1482, alt: "Mão com unhas esmaltadas em tom vinho e anéis dourados" },
-    detail: { file: "spa-dos-pes", w: 960, h: 901, alt: "Produtos para os pés em uma bandeja de madeira com toalha", caption: "Produtos do spa dos pés" },
+    image: { file: "unhas-vinho", alt: "Unhas em tom vinho e anéis dourados", pos: "70% 50%" },
     groups: [
       ["Manicure", [
         ["Mão tradicional", 55],
@@ -97,7 +96,7 @@ export const services = [
     menu: "Olhar",
     summary: "Cílios, sobrancelhas e maquiagem.",
     tagline: "Realce sua beleza em cada detalhe.",
-    image: { file: "cabelo-iluminado", w: 810, h: 621, alt: "Rosto de mulher com sobrancelhas definidas e cabelo iluminado", pos: "62% 50%" },
+    image: { file: "maquiagem-perfil", alt: "Maquiagem com olho esfumado e cabelo preso de lado", pos: "52% 50%" },
     groups: [
       ["Cílios", [
         ["Lash Lifting", 150, { note: "Curva os cílios naturais, sem extensão" }],
@@ -121,7 +120,7 @@ export const services = [
     teaser: "Rosto, corpo, pernas e virilha",
     title: "Depilação",
     summary: "Rosto, corpo, pernas e virilha.",
-    image: { file: "orquidea", w: 620, h: 1136, alt: "Vaso branco com orquídea amarela na recepção do spa" },
+    image: { file: "orquidea", alt: "Vaso branco com orquídea amarela na recepção do spa" },
     groups: [
       ["Rosto", [
         ["Buço", 15],
@@ -161,7 +160,8 @@ export const services = [
     title: "Estética e massagem",
     menu: "Estética",
     summary: "Cuidados faciais e corporais.",
-    image: { file: "lavatorio", w: 1117, h: 898, alt: "Poltrona clara com a luz do sol entrando pela cortina do spa", pos: "20% 50%" },
+    image: { file: "lavatorio-cuidado", alt: "Cliente de olhos fechados recebendo massagem no couro cabeludo" },
+    video: "lavatorio-cuidado",
     groups: [
       ["Massagem e drenagem", [
         ["Massagem relaxante", 120],
@@ -183,4 +183,35 @@ export const services = [
     ],
     onRequest: "Massagem modeladora",
   },
+];
+
+// Catalog. `file` is an image in assets/img; `video` is a clip in assets/video that uses the same poster name.
+export const looks = [
+  { area: "cabelo", file: "cabelo-ruivo-ondas", title: "Ruivo iluminado com ondas" },
+  { area: "unhas", file: "unhas-francesinha", title: "Francesinha perolada" },
+  { area: "cabelo", file: "castanho-ondas", video: "castanho-ondas", title: "Castanho iluminado com ondas" },
+  { area: "olhar", file: "maquiagem-olhar", title: "Maquiagem com olho esfumado" },
+  { area: "unhas", file: "unhas-onca", title: "Vermelho com oncinha" },
+  { area: "cabelo", file: "cachos-depois", title: "Cachos com mechas loiras" },
+  { area: "cabelo", file: "loiro-sereia", title: "Loiro com ondas marcadas" },
+  { area: "unhas", file: "unhas-vinho", title: "Esmaltação vinho" },
+  { area: "olhar", file: "cilios-sobrancelha", title: "Cílios curvados e sobrancelha" },
+  { area: "cabelo", file: "penteado-tranca-coque", title: "Penteado com trança e coque" },
+  { area: "unhas", file: "unhas-azul-dourado", title: "Azul com detalhes dourados" },
+  { area: "cabelo", file: "rabo-de-cavalo", video: "rabo-de-cavalo", title: "Rabo de cavalo com ondas" },
+  { area: "cabelo", file: "loiro-ondas-longo", title: "Loiro longo com ondas" },
+  { area: "unhas", file: "unhas-verde-oliva", title: "Verde oliva com pedrarias" },
+  { area: "olhar", file: "maquiagem-perfil", title: "Maquiagem e penteado lateral" },
+  { area: "unhas", file: "unhas-brilho", title: "Branco com brilho furta-cor" },
+  { area: "cabelo", file: "morena-iluminada", title: "Morena iluminada" },
+  { area: "unhas", file: "unhas-poa", title: "Vermelho com poá" },
+  { area: "cabelo", file: "penteado-semi-preso", title: "Penteado semi preso" },
+  { area: "cabelo", file: "loiro-dourado", title: "Loiro dourado" },
+  { area: "unhas", file: "unhas-lacos", title: "Laços e estrelas" },
+  { area: "olhar", file: "sobrancelha-natural", title: "Sobrancelha natural" },
+  { area: "cabelo", file: "loiro-perola", title: "Loiro em degradê" },
+  { area: "unhas", file: "unhas-metalica", title: "Rosa metálico" },
+  { area: "cabelo", file: "cabelo-ruivo-perfil", title: "Ruivo com mechas" },
+  { area: "unhas", file: "unhas-natal", title: "Preto com brilho" },
+  { area: "cabelo", file: "loiro-ondas-luz", title: "Loiro claro com ondas" },
 ];
