@@ -303,7 +303,6 @@ address{font-style:normal}
 .foot a:not(.btn,.round):hover{color:var(--gold)}
 .foot address{margin-bottom:10px}
 .foot-word{margin:clamp(20px,3vw,48px) 0 0;font:400 clamp(5rem,23vw,28rem)/.86 var(--display);letter-spacing:.02em;text-align:center;white-space:nowrap;background:linear-gradient(#f7dfb5,#c08a52 62%,transparent 104%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.note{position:relative;font-size:1rem;text-align:center;color:#f7e9dc}
 
 @media (max-width:1239px){
   .top{min-height:72px;gap:10px}

@@ -121,7 +121,6 @@ ${body}
     <nav aria-label="Rodapé"><h2>Páginas</h2>${nav}</nav>
   </div>
   <p class="foot-word" aria-hidden="true">VIVERE</p>
-  <p class="note">Proposta de site para a Vivere Spa Concept. Ainda não é o site oficial.</p>
 </footer>
 ${slug === "agendar" ? "" : `<a class="tray" href="agendar.html" hidden><span data-tray-text aria-live="polite"></span><b>Continuar</b></a>`}
 ${body.includes('class="look"') ? lightbox : ""}
