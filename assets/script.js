@@ -269,8 +269,6 @@
   /* Booking form */
   const form = $("#booking");
   if (form) {
-    const now = new Date();
-    form.elements.day.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     const err = $("#name-err");
     form.elements.name.setAttribute("aria-describedby", "name-err");
     form.elements.name.addEventListener("input", () => { err.hidden = true; });
@@ -298,22 +296,98 @@
     $("[data-add]").addEventListener("click", () => picker.showModal());
     $("[data-picker-close]").addEventListener("click", () => picker.close());
     picker.addEventListener("click", (e) => { if (e.target === picker) picker.close(); });
-    const dayNote = $("#day-note");
-    const closedDay = () => {
-      const v = form.elements.day.value;
-      return !!v && !hours[new Date(`${v}T12:00:00`).getDay()];
+
+    /* Calendar. Dates are ISO strings read at noon UTC, so no time zone can shift the day. */
+    const cal = $(".cal");
+    const dayInput = form.elements.day;
+    const dayButton = $("[data-day-open]");
+    const grid = $("[data-cal-days]");
+    const DAY = 864e5;
+    const at = (iso) => new Date(`${iso}T12:00:00Z`);
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const say = (d, options) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...options }).format(d);
+    const todayIso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Campo_Grande" }).format(new Date());
+    // The first day on offer is today, or tomorrow once the spa has closed.
+    const firstIso = slot && clock >= slot[1] ? iso(new Date(+at(todayIso) + DAY)) : todayIso;
+    const lastIso = iso(new Date(+at(todayIso) + 365 * DAY));
+    const canPick = (v) => /^\d{4}-\d\d-\d\d$/.test(v) && v >= firstIso && v <= lastIso && !!hours[at(v).getUTCDay()];
+    let month = "";
+
+    const setDay = (v) => {
+      dayInput.value = v;
+      const label = v ? say(at(v), { weekday: "long", day: "numeric", month: "long" }) : "Escolher dia";
+      $("#day-value").textContent = label[0].toUpperCase() + label.slice(1);
+      dayButton.classList.toggle("has-date", !!v);
+      keepDraft();
     };
-    const checkDay = () => {
-      dayNote.hidden = !closedDay();
-      form.elements.day.classList.toggle("has-date", !!form.elements.day.value);
+    const draw = (m) => {
+      month = m;
+      const first = at(`${m}-01`);
+      const name = say(first, { month: "long" });
+      $("[data-cal-title]").textContent = `${name[0].toUpperCase()}${name.slice(1)} ${m.slice(0, 4)}`;
+      $("[data-cal-prev]").disabled = m <= firstIso.slice(0, 7);
+      $("[data-cal-next]").disabled = m >= lastIso.slice(0, 7);
+      const days = [];
+      for (let d = first; iso(d).startsWith(m); d = new Date(+d + DAY)) {
+        const v = iso(d);
+        const b = document.createElement("button");
+        Object.assign(b, { type: "button", textContent: d.getUTCDate(), disabled: !canPick(v) });
+        b.dataset.date = v;
+        b.setAttribute("aria-label", say(d, { weekday: "long", day: "numeric", month: "long" }));
+        if (v === todayIso) b.setAttribute("aria-current", "date");
+        if (v === dayInput.value) b.setAttribute("aria-pressed", "true");
+        days.push(b);
+      }
+      days[0].style.gridColumnStart = first.getUTCDay() + 1;
+      grid.replaceChildren(...days);
     };
-    form.elements.day.addEventListener("change", checkDay);
-    checkDay();
+    const shift = (n) => {
+      const d = at(`${month}-01`);
+      d.setUTCMonth(d.getUTCMonth() + n);
+      draw(iso(d).slice(0, 7));
+    };
+    // On wide screens the calendar opens next to its field; on phones the CSS centers it.
+    const anchor = () => {
+      const f = dayButton.getBoundingClientRect();
+      const fit = (v, size, max) => `${Math.max(12, Math.min(v, max - size - 12))}px`;
+      cal.style.setProperty("--x", fit(f.left, cal.offsetWidth, innerWidth));
+      cal.style.setProperty("--y", fit(f.bottom + 10, cal.offsetHeight, innerHeight));
+    };
+    dayButton.addEventListener("click", () => {
+      draw((dayInput.value || firstIso).slice(0, 7));
+      cal.showModal();
+      anchor();
+      ($("[aria-pressed]", grid) ?? $("button:enabled", grid) ?? $("[data-cal-next]")).focus();
+    });
+    addEventListener("resize", () => { if (cal.open) anchor(); });
+    addEventListener("scroll", () => { if (cal.open) anchor(); }, { passive: true });
+    $("[data-cal-prev]").addEventListener("click", () => shift(-1));
+    $("[data-cal-next]").addEventListener("click", () => shift(1));
+    $("[data-cal-close]").addEventListener("click", () => cal.close());
+    $("[data-cal-clear]").addEventListener("click", () => { setDay(""); cal.close(); });
+    cal.addEventListener("click", (e) => { if (e.target === cal) cal.close(); });
+    cal.addEventListener("close", () => dayButton.focus());
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-date]");
+      if (b) { setDay(b.dataset.date); cal.close(); }
+    });
+    grid.addEventListener("keydown", (e) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!by || !e.target.dataset.date) return;
+      e.preventDefault();
+      let d = +at(e.target.dataset.date) + by * DAY;
+      while (iso(new Date(d)) >= firstIso && iso(new Date(d)) <= lastIso && !canPick(iso(new Date(d)))) d += by * DAY;
+      const v = iso(new Date(d));
+      if (!canPick(v)) return;
+      if (!v.startsWith(month)) draw(v.slice(0, 7));
+      $(`[data-date="${v}"]`, grid).focus();
+    });
+    // A saved day may have passed since the visitor chose it.
+    setDay(canPick(dayInput.value) ? dayInput.value : "");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       if (!f.name.trim()) { err.hidden = false; form.elements.name.focus(); return; }
-      if (closedDay()) { dayNote.hidden = false; form.elements.day.focus(); return; }
       const list = load();
       const lines = [`Olá! Meu nome é ${f.name.trim()} e gostaria de agendar um horário na Vivere.`];
       if (list.length) {

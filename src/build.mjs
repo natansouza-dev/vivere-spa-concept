@@ -288,7 +288,7 @@ ${looks.some((l) => l.area === s.slug) ? `<section class="teaser">
 });
 
 /* ---------- Catalog ---------- */
-const areas = [["todos", "Todos"], ["cabelo", "Cabelo"], ["unhas", "Unhas"], ["olhar", "Olhar e maquiagem"]];
+const areas = [["todos", "Todos"], ["cabelo", "Cabelo"], ["unhas", "Unhas"], ["olhar", "Maquiagem e sobrancelhas"]];
 page({
   slug: "catalogo",
   title: "Catálogo de trabalhos | Vivere Spa Concept",
@@ -321,8 +321,9 @@ page({
     <div class="pair">
       <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
         <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
-      <div><label>Melhor dia <em>opcional</em><input name="day" type="date" aria-describedby="day-note"></label>
-        <p class="err" id="day-note" aria-live="polite" hidden>Fechado nesse dia. Escolha de terça a sábado.</p></div>
+      <div><span class="day-label" id="day-label">Melhor dia <em>opcional</em></span>
+        <input type="hidden" name="day">
+        <button class="day-field" type="button" data-day-open aria-haspopup="dialog" aria-labelledby="day-label day-value"><span id="day-value">Escolher dia</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v19H5zM5 14h22M11 4v7M21 4v7"/></svg></button></div>
     </div>
     <fieldset class="periods">
       <legend>Período</legend>
@@ -345,6 +346,16 @@ page({
     </div>
   </section>
 </form>
+<dialog class="cal" aria-label="Escolher o dia">
+  <div class="cal-top">
+    <button type="button" data-cal-prev aria-label="Mês anterior"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5M13 8l-8 8 8 8"/></svg></button>
+    <h2 data-cal-title aria-live="polite"></h2>
+    <button type="button" data-cal-next aria-label="Próximo mês"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg></button>
+  </div>
+  <div class="cal-week" aria-hidden="true">${dayNames.map((d) => `<span>${d.slice(0, 3)}</span>`).join("")}</div>
+  <div class="cal-days" data-cal-days></div>
+  <div class="cal-foot"><button type="button" data-cal-clear>Qualquer dia</button><button type="button" data-cal-close>Fechar</button></div>
+</dialog>
 <dialog class="picker" aria-labelledby="picker-title">
   <h2 id="picker-title">Qual serviço você quer adicionar?</h2>
   <nav aria-label="Áreas">

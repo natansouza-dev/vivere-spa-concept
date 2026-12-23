@@ -91,16 +91,17 @@ export const services = [
   },
   {
     slug: "olhar",
-    teaser: "Cílios, sobrancelhas e maquiagem",
-    title: "Olhar e maquiagem",
-    menu: "Olhar",
-    summary: "Cílios, sobrancelhas e maquiagem.",
+    teaser: "Maquiagem, sobrancelhas e cílios",
+    title: "Maquiagem e sobrancelhas",
+    menu: "Maquiagem",
+    summary: "Maquiagem, sobrancelhas e cílios.",
     tagline: "Realce sua beleza em cada detalhe.",
     image: { file: "maquiagem-perfil", alt: "Maquiagem com olho esfumado e cabelo preso de lado", pos: "52% 50%" },
     groups: [
-      ["Cílios", [
-        ["Lash Lifting", 150, { note: "Curva os cílios naturais, sem extensão" }],
-        ["Brow Lamination + Lash Lifting", 280],
+      ["Maquiagem", [
+        ["Maquiagem", 180],
+        ["Maquiagem artística", 230],
+        ["Maquiagem para noiva", 250],
       ]],
       ["Sobrancelhas", [
         ["Design de sobrancelhas", 45],
@@ -108,10 +109,9 @@ export const services = [
         ["Tintura de sobrancelhas", 65],
         ["Brow Lamination", 150, { note: "Alinha os fios da sobrancelha" }],
       ]],
-      ["Maquiagem", [
-        ["Maquiagem", 180],
-        ["Maquiagem artística", 230],
-        ["Maquiagem para noiva", 250],
+      ["Cílios", [
+        ["Lash Lifting", 150, { note: "Curva os cílios naturais, sem extensão" }],
+        ["Brow Lamination + Lash Lifting", 280],
       ]],
     ],
   },
