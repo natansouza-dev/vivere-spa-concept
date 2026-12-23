@@ -4,7 +4,33 @@
   const WHATSAPP = "5567992441397";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const money = (v) => `R$\u00a0${v.toLocaleString("pt-BR")}`;
+  const english = document.documentElement.lang.startsWith("en");
+  const locale = english ? "en-US" : "pt-BR";
+  // Every text the script writes. The rest of the copy comes ready in the page.
+  const copy = english ? {
+    from: "from ",
+    count: (n) => (n === 1 ? "1 service" : `${n} services`),
+    add: "Add a service", addMore: "Add another service", remove: "Remove",
+    openMenu: "Open menu", closeMenu: "Close menu",
+    openUntil: (h) => `Open now, until ${h}`, closed: "Closed now",
+    chooseDay: "Choose a day",
+    want: (title) => `Hello! I saw "${title}" in the catalog on your website and I would like something similar. Can you help me?`,
+    hello: (name) => `Hello! My name is ${name} and I would like to book an appointment at Vivere.`,
+    services: "Services", total: "Total", day: "Day", period: "Time of day", note: "Message",
+    periods: { any: "Any time", morning: "Morning", afternoon: "Afternoon" },
+  } : {
+    from: "a partir de ",
+    count: (n) => (n === 1 ? "1 serviço" : `${n} serviços`),
+    add: "Adicionar um serviço", addMore: "Adicionar outro serviço", remove: "Tirar",
+    openMenu: "Abrir menu", closeMenu: "Fechar menu",
+    openUntil: (h) => `Aberto agora, até ${h}`, closed: "Fechado agora",
+    chooseDay: "Escolher dia",
+    want: (title) => `Olá! Vi no catálogo do site o trabalho "${title}" e quero um parecido. Pode me ajudar?`,
+    hello: (name) => `Olá! Meu nome é ${name} e gostaria de agendar um horário na Vivere.`,
+    services: "Serviços", total: "Total", day: "Dia", period: "Período", note: "Mensagem",
+    periods: { any: "Qualquer horário", morning: "Manhã", afternoon: "Tarde" },
+  };
+  const money = (v) => `R$\u00a0${v.toLocaleString(locale)}`;
 
   /* Selection: kept in localStorage so it survives navigation between pages. */
   let memory = [];
@@ -21,9 +47,12 @@
   };
   const total = (list) => {
     const sum = list.reduce((t, s) => t + s.price, 0);
-    return `${list.some((s) => s.from) ? "a partir de " : ""}${money(sum)}`;
+    return `${list.some((s) => s.from) ? copy.from : ""}${money(sum)}`;
   };
-  const count = (n) => (n === 1 ? "1 serviço" : `${n} serviços`);
+  // Selections store the name in the language they were made in. The booking page carries all
+  // names in its own language, plus the Portuguese one: { id: [name, area, portuguese] }.
+  const names = JSON.parse($("#service-names")?.textContent ?? "{}");
+  const nameOf = (s) => names[s.id]?.[0] ?? s.name;
 
   function render() {
     const list = load();
@@ -34,23 +63,23 @@
     const tray = $(".tray");
     if (tray) {
       tray.hidden = !list.length;
-      $("[data-tray-text]").textContent = `${count(list.length)}, ${total(list)}`;
+      $("[data-tray-text]").textContent = `${copy.count(list.length)}, ${total(list)}`;
       document.body.classList.toggle("has-tray", !!list.length);
     }
     const chosen = $("[data-chosen]");
     if (chosen) {
-      $("[data-add]").textContent = list.length ? "Adicionar outro serviço" : "Adicionar um serviço";
+      $("[data-add]").textContent = list.length ? copy.addMore : copy.add;
       $("[data-empty]").hidden = !!list.length;
       chosen.replaceChildren(...list.map((s) => {
         const li = document.createElement("li");
         const name = document.createElement("span");
-        name.textContent = s.name;
+        name.textContent = nameOf(s);
         const price = document.createElement("span");
-        price.textContent = `${s.from ? "a partir de " : ""}${money(s.price)}`;
+        price.textContent = `${s.from ? copy.from : ""}${money(s.price)}`;
         const rm = document.createElement("button");
         rm.type = "button";
-        rm.textContent = "Tirar";
-        rm.setAttribute("aria-label", `Tirar ${s.name}`);
+        rm.textContent = copy.remove;
+        rm.setAttribute("aria-label", `${copy.remove} ${nameOf(s)}`);
         rm.addEventListener("click", () => save(load().filter((x) => x.id !== s.id)));
         li.append(name, price, rm);
         return li;
@@ -58,7 +87,7 @@
       if (list.length) {
         const li = document.createElement("li");
         li.className = "sum";
-        li.textContent = `Total: ${total(list)}`;
+        li.textContent = `${copy.total}: ${total(list)}`;
         chosen.append(li);
       }
     }
@@ -76,18 +105,21 @@
   // Restore state when the browser brings the page back from its cache.
   addEventListener("pageshow", render);
 
+  /* Language switch: keep the visitor at the same part of the page. */
+  $$("[data-lang-switch]").forEach((a) => a.addEventListener("click", () => { a.hash = location.hash; }));
+
   /* Mobile menu */
   const burger = $(".burger");
   const setMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
-    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    burger.setAttribute("aria-label", open ? copy.closeMenu : copy.openMenu);
   };
   burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); burger.focus(); }
   });
-  matchMedia("(min-width: 1240px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(min-width: 1340px)").addEventListener("change", () => setMenu(false));
 
   /* Mirrors switch on when they enter the screen. */
   const mirrors = $$(".mirror");
@@ -159,10 +191,13 @@
   const clock = `${parts.hour}:${parts.minute}`;
   const slot = hours[today];
   const isOpen = !!slot && clock >= slot[0] && clock < slot[1];
+  const closing = slot && (english
+    ? new Intl.DateTimeFormat("en-US", { timeZone: "UTC", hour: "numeric", minute: "2-digit" }).format(new Date(`2000-01-01T${slot[1]}Z`)).replace(":00", "").toLowerCase()
+    : slot[1]);
   $$("[data-status]").forEach((el) => {
     el.hidden = false;
     el.classList.toggle("is-open", isOpen);
-    el.textContent = isOpen ? `Aberto agora, até ${slot[1]}` : "Fechado agora";
+    el.textContent = isOpen ? copy.openUntil(closing) : copy.closed;
   });
   $$(`[data-day="${today}"]`).forEach((el) => el.classList.add("today"));
 
@@ -247,7 +282,7 @@
         return row;
       }));
       box.scrollTop = 0;
-      $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Vi no catálogo do site o trabalho "${title}" e quero um parecido. Pode me ajudar?`)}`;
+      $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(copy.want(title))}`;
       $("[data-lb-prices]").href = `${area}.html`;
     };
     const step = (n) => {
@@ -305,7 +340,7 @@
     const DAY = 864e5;
     const at = (iso) => new Date(`${iso}T12:00:00Z`);
     const iso = (d) => d.toISOString().slice(0, 10);
-    const say = (d, options) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...options }).format(d);
+    const say = (d, options) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options }).format(d);
     const todayIso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Campo_Grande" }).format(new Date());
     // The first day on offer is today, or tomorrow once the spa has closed.
     const firstIso = slot && clock >= slot[1] ? iso(new Date(+at(todayIso) + DAY)) : todayIso;
@@ -315,7 +350,7 @@
 
     const setDay = (v) => {
       dayInput.value = v;
-      const label = v ? say(at(v), { weekday: "long", day: "numeric", month: "long" }) : "Escolher dia";
+      const label = v ? say(at(v), { weekday: "long", day: "numeric", month: "long" }) : copy.chooseDay;
       $("#day-value").textContent = label[0].toUpperCase() + label.slice(1);
       dayButton.classList.toggle("has-date", !!v);
       keepDraft();
@@ -384,19 +419,28 @@
     });
     // A saved day may have passed since the visitor chose it.
     setDay(canPick(dayInput.value) ? dayInput.value : "");
+    // Requests in English also carry the Portuguese name, so the staff finds the service.
+    const bilingual = (s) => {
+      const [name, , portuguese] = names[s.id] ?? [s.name, s.area, s.name];
+      return name === portuguese ? name : `${name} / ${portuguese}`;
+    };
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       if (!f.name.trim()) { err.hidden = false; form.elements.name.focus(); return; }
       const list = load();
-      const lines = [`Olá! Meu nome é ${f.name.trim()} e gostaria de agendar um horário na Vivere.`];
+      const lines = [copy.hello(f.name.trim())];
       if (list.length) {
-        lines.push("", "Serviços:", ...list.map((s) => `- ${s.area}: ${s.name} (${s.from ? "a partir de " : ""}${money(s.price)})`), `Total: ${total(list)}`);
+        lines.push("", `${copy.services}:`, ...list.map((s) => `- ${names[s.id]?.[1] ?? s.area}: ${bilingual(s)} (${s.from ? copy.from : ""}${money(s.price)})`), `${copy.total}: ${total(list)}`);
       }
       lines.push("");
-      if (f.day) lines.push(`Dia: ${f.day.split("-").reverse().join("/")}`);
-      lines.push(`Período: ${f.period}`);
-      if (f.note.trim()) lines.push(`Mensagem: ${f.note.trim()}`);
+      if (f.day) {
+        const date = f.day.split("-").reverse().join("/");
+        // Day and month swap places in English, so the day is also written out.
+        lines.push(`${copy.day}: ${english ? `${$("#day-value").textContent} (${date})` : date}`);
+      }
+      lines.push(`${copy.period}: ${copy.periods[f.period]}`);
+      if (f.note.trim()) lines.push(`${copy.note}: ${f.note.trim()}`);
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
     });
   }

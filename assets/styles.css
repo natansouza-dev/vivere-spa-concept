@@ -61,6 +61,14 @@ address{font-style:normal}
 .nav a:hover{background:#f5ece41a}
 .nav a[aria-current]{color:var(--gold)}
 .nav .nav-wa,.burger{display:none}
+.lang{position:relative;display:flex;flex:none;height:48px;padding:4px;border:1px solid #e6c59480;border-radius:99px;color:var(--gold);font:600 1rem/1 var(--body);letter-spacing:.04em;text-decoration:none;transition:border-color .3s,box-shadow .3s}
+.lang span{display:grid;place-items:center;width:42px;border-radius:99px}
+/* The lit half slides across when the other language opens */
+.lang .on{background:linear-gradient(160deg,#fff1d3,#d9ab6c);color:var(--ink);box-shadow:0 0 16px 1px #ffd69473}
+.lang .on{view-transition-name:lang}
+.nav a,.wm{white-space:nowrap}
+@media (max-width:1500px){.top{gap:18px}.nav{gap:0}.nav a{padding:0 9px}}
+.lang:hover{border-color:#fff1d3;box-shadow:0 0 20px #ffd69440}
 .top-ig{width:48px;height:48px;border-color:transparent}
 .top .top-ig{margin-right:-14px}
 .top-cta{min-height:48px;padding:8px 26px}
@@ -366,7 +374,7 @@ address{font-style:normal}
 .foot address{margin-bottom:10px}
 .foot-word{margin:clamp(20px,3vw,48px) 0 0;font:400 clamp(5rem,23vw,28rem)/.86 var(--display);letter-spacing:.02em;text-align:center;white-space:nowrap;background:linear-gradient(#f7dfb5,#c08a52 62%,transparent 104%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-@media (max-width:1239px){
+@media (max-width:1339px){
   .top{min-height:72px;gap:10px}
   .burger{display:grid;place-content:center;gap:7px;width:48px;height:48px;flex:none;margin-right:-10px;padding:0;border:0;background:none;color:var(--gold);cursor:pointer}
   .burger i{display:block;width:28px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s,opacity .2s}
@@ -380,7 +388,8 @@ address{font-style:normal}
   .menu-open .tray{display:none}
   .has-tray .top-cta{display:none}
   .top .nav a{min-height:58px;border-radius:0;border-bottom:1px solid #f5ece426;padding:0;font:400 1.8rem/1 var(--display)}
-  .top .nav .nav-wa{display:flex;justify-content:center;margin-top:24px;min-height:60px;border:1px solid #f5ece480;border-radius:99px;font:600 1.0625rem var(--body)}
+  .top .nav .nav-wa+.nav-wa{margin-top:12px}
+  .top .nav .nav-wa{display:flex;justify-content:center;margin-top:24px;min-height:60px;flex:none;border:1px solid #f5ece480;border-radius:99px;font:600 1.0625rem var(--body)}
 }
 @media (max-width:1040px){
   .panel-copy{padding:16px 12px}
@@ -475,20 +484,28 @@ address{font-style:normal}
   .tray{min-height:80px;font-size:1.0625rem}
   .tray b{padding:0 24px;min-height:52px}
 }
-@media (max-width:480px){.chosen li>span:nth-child(2){max-width:6.4em;text-align:right;line-height:1.3}.pair{grid-template-columns:1fr}.periods{gap:8px}.periods span{padding:8px 12px;font-size:1rem}.top{gap:8px}.top .btn{padding-inline:16px}.top .wm b{font-size:1.35rem}.top .wm i{letter-spacing:.12em}.top .mono{display:none}}
+/* Phones: one round button that names the other language; Instagram stays in the menu and footer */
+@media (max-width:580px){
+  .lang{width:48px;padding:0;justify-content:center}
+  .lang .on{display:none}
+  .top .top-ig{display:none}
+}
+@media (max-width:480px){
+  .chosen li>span:nth-child(2){max-width:6.4em;text-align:right;line-height:1.3}.pair{grid-template-columns:1fr}.periods{gap:8px}.periods span{padding:8px 12px;font-size:1rem}.top{gap:8px}.top .btn{padding-inline:16px}.top .wm b{font-size:1.35rem}.top .wm i{letter-spacing:.12em}.top .mono{display:none}}
 @media (max-width:374px){
   .cal{padding-inline:8px}
   .cal-top{padding-inline:6px}
   .cal-week{font-size:.9375rem}
-  .top .top-ig{display:none}
   .chosen li{column-gap:8px;font-size:1.0625rem}
   .hours dl div{gap:10px}
   .foot nav{gap:0 10px}
 }
+@media (max-width:345px){.top{gap:6px}.top .btn{padding-inline:11px}.lang{width:44px;height:44px}}
 @media (max-width:310px){
   .top .wm b{font-size:1.1rem}
   .top .wm i{letter-spacing:.02em}
-  .top .btn{padding-inline:11px;font-size:1rem}
+  .top .btn{padding-inline:7px;font-size:1rem}
+  .lang{width:40px}
   .hero h1 span{font-size:25vw}
   .btn{padding-inline:16px}
   .tray{gap:10px}

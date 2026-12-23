@@ -1,119 +1,124 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agendar horário | Vivere Spa Concept</title>
-<meta name="description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
-<!-- Concept proposal: keep out of search engines until the business approves it. -->
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#24130d">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Agendar horário | Vivere Spa Concept">
-<meta property="og:description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
-<meta property="og:url" content="https://natansouza-dev.github.io/vivere-spa-concept/agendar.html">
-<meta property="og:image" content="https://natansouza-dev.github.io/vivere-spa-concept/assets/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=89fcd12e">
-<script src="assets/script.js?v=9c902bf0" defer></script>
-</head>
-<body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="top">
-  <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><img class="mono" src="assets/monogram.svg" width="44" height="44" alt=""><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
-  <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Estética</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Massagem e pele</a><a href="catalogo.html">Catálogo</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a></nav>
-  <a class="round top-ig" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram da Vivere"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
-
-  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
-</header>
-<main id="conteudo">
-
-<form class="book" id="booking" novalidate data-pending>
-  <div class="book-form">
-    <h1>Agendar horário</h1>
-    <p class="lead">Preencha e envie. A Vivere confirma o horário pelo WhatsApp.</p>
-    <div class="fields" data-fields>
-    <h2 class="fields-title">Seus dados</h2>
-    <div class="pair">
-      <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
-        <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
-      <div><span class="day-label" id="day-label">Melhor dia <em>opcional</em></span>
-        <input type="hidden" name="day">
-        <button class="day-field" type="button" data-day-open aria-haspopup="dialog" aria-labelledby="day-label day-value"><span id="day-value">Escolher dia</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v19H5zM5 14h22M11 4v7M21 4v7"/></svg></button></div>
+  <html lang="pt-BR">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agendar horário | Vivere Spa Concept</title>
+  <meta name="description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
+  <!-- Concept proposal: keep out of search engines until the business approves it. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#24130d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Agendar horário | Vivere Spa Concept">
+  <meta property="og:description" content="Escolha os serviços, diga o melhor dia e envie o pedido pelo WhatsApp da Vivere.">
+  <meta property="og:url" content="https://natansouza-dev.github.io/vivere-spa-concept/agendar.html">
+  <meta property="og:image" content="https://natansouza-dev.github.io/vivere-spa-concept/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="pt-BR" href="https://natansouza-dev.github.io/vivere-spa-concept/agendar.html">
+  <link rel="alternate" hreflang="en" href="https://natansouza-dev.github.io/vivere-spa-concept/en/agendar.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v=ca1c0ea1">
+  <script src="assets/script.js?v=c808fb38" defer></script>
+  </head>
+  <body class="p-agendar l-agendar" data-page="agendar" data-hours='[null,null,["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:30","18:00"],["08:00","18:00"]]'>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Vivere Spa Concept, início"><img class="mono" src="assets/monogram.svg" width="44" height="44" alt=""><span class="wm"><b>VIVERE</b><i>spa concept</i></span></a>
+    <nav id="menu" class="nav" aria-label="Principal"><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Estética</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Massagem e pele</a><a href="catalogo.html">Catálogo</a><a class="nav-wa" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">WhatsApp (67) 99244-1397</a><a class="nav-wa" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener">Instagram @vivere.spaconcept</a></nav>
+    <a class="lang" href="en/agendar.html" hreflang="en" lang="en" aria-label="View this site in English" data-lang-switch><span class="on">PT</span><span>EN</span></a>
+    <a class="round top-ig" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram da Vivere"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+  
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+  </header>
+  <main id="conteudo">
+  
+  <form class="book" id="booking" novalidate data-pending>
+    <div class="book-form">
+      <h1>Agendar horário</h1>
+      <p class="lead">Preencha e envie. A Vivere confirma o horário pelo WhatsApp.</p>
+      <div class="fields" data-fields>
+      <h2 class="fields-title">Seus dados</h2>
+      <div class="pair">
+        <div><label>Seu nome<input name="name" autocomplete="given-name" required></label>
+          <p class="err" id="name-err" hidden>Escreva seu nome.</p></div>
+        <div><span class="day-label" id="day-label">Melhor dia <em>opcional</em></span>
+          <input type="hidden" name="day">
+          <button class="day-field" type="button" data-day-open aria-haspopup="dialog" aria-labelledby="day-label day-value"><span id="day-value">Escolher dia</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22v19H5zM5 14h22M11 4v7M21 4v7"/></svg></button></div>
+      </div>
+      <fieldset class="periods">
+        <legend>Período</legend>
+        <label><input type="radio" name="period" value="any" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="morning"><span>Manhã</span></label><label><input type="radio" name="period" value="afternoon"><span>Tarde</span></label>
+      </fieldset>
+      <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
+      </div>
     </div>
-    <fieldset class="periods">
-      <legend>Período</legend>
-      <label><input type="radio" name="period" value="Qualquer horário" checked><span>Qualquer horário</span></label><label><input type="radio" name="period" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="period" value="Tarde"><span>Tarde</span></label>
-    </fieldset>
-    <label>Mensagem <em>opcional</em><textarea name="note" rows="2"></textarea></label>
+    <section class="order">
+      <div class="order-photo"><picture><source type="image/avif" srcset="assets/img/unhas-francesinha-400.avif 400w, assets/img/unhas-francesinha-640.avif 640w, assets/img/unhas-francesinha-900.avif 900w, assets/img/unhas-francesinha.avif 1280w" sizes="(max-width:1040px) 100vw, 480px"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="(max-width:1040px) 100vw, 480px" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:50% 72%" fetchpriority="high" decoding="async"></picture></div>
+      <div class="services" data-services>
+      <h2>Serviços escolhidos</h2>
+      <ul class="chosen" data-chosen tabindex="-1"></ul>
+      <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
+      <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
+      </div>
+      <div class="send" data-send>
+        <button class="btn btn-gold" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>Enviar pelo WhatsApp</button>
+        <p>O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p>
+      </div>
+    </section>
+  </form>
+  <script type="application/json" id="service-names">{"cabelo:Corte":["Corte","Cabelo","Corte"],"cabelo:Escova":["Escova","Cabelo","Escova"],"cabelo:Finalização":["Finalização","Cabelo","Finalização"],"cabelo:Lavagem":["Lavagem","Cabelo","Lavagem"],"cabelo:Penteado":["Penteado","Cabelo","Penteado"],"cabelo:Coloração":["Coloração","Cabelo","Coloração"],"cabelo:Mechas, ½ cabeça":["Mechas, ½ cabeça","Cabelo","Mechas, ½ cabeça"],"cabelo:Mechas loiras":["Mechas loiras","Cabelo","Mechas loiras"],"cabelo:Morena iluminada":["Morena iluminada","Cabelo","Morena iluminada"],"cabelo:Retoque de raiz":["Retoque de raiz","Cabelo","Retoque de raiz"],"cabelo:Ruivo":["Ruivo","Cabelo","Ruivo"],"cabelo:Tonalização":["Tonalização","Cabelo","Tonalização"],"cabelo:Acidificante":["Acidificante","Cabelo","Acidificante"],"cabelo:Blond Revolution":["Blond Revolution","Cabelo","Blond Revolution"],"cabelo:Dark Oil":["Dark Oil","Cabelo","Dark Oil"],"cabelo:Hidra Hair":["Hidra Hair","Cabelo","Hidra Hair"],"cabelo:Infusion":["Infusion","Cabelo","Infusion"],"cabelo:Metal Detox":["Metal Detox","Cabelo","Metal Detox"],"cabelo:Nutrição Wella":["Nutrição Wella","Cabelo","Nutrição Wella"],"cabelo:Alisamento sem formol":["Alisamento sem formol","Cabelo","Alisamento sem formol"],"unhas:Mão tradicional":["Mão tradicional","Unhas","Mão tradicional"],"unhas:Pé e mão tradicional":["Pé e mão tradicional","Unhas","Pé e mão tradicional"],"unhas:Esmaltação simples":["Esmaltação simples","Unhas","Esmaltação simples"],"unhas:Esmaltação em gel (mãos)":["Esmaltação em gel (mãos)","Unhas","Esmaltação em gel (mãos)"],"unhas:Esmaltação em gel (pés e mãos)":["Esmaltação em gel (pés e mãos)","Unhas","Esmaltação em gel (pés e mãos)"],"unhas:Banho de gel":["Banho de gel","Unhas","Banho de gel"],"unhas:Unha de gel":["Unha de gel","Unhas","Unha de gel"],"unhas:Soft Gel":["Soft Gel","Unhas","Soft Gel"],"unhas:Unidade Soft Gel":["Unidade Soft Gel","Unhas","Unidade Soft Gel"],"unhas:Manutenção de Soft Gel":["Manutenção de Soft Gel","Unhas","Manutenção de Soft Gel"],"unhas:Remoção de gel":["Remoção de gel","Unhas","Remoção de gel"],"unhas:Adicional de Top Coat":["Adicional de Top Coat","Unhas","Adicional de Top Coat"],"unhas:Pé tradicional":["Pé tradicional","Unhas","Pé tradicional"],"unhas:Esmaltação em gel (pés)":["Esmaltação em gel (pés)","Unhas","Esmaltação em gel (pés)"],"unhas:Spa dos pés":["Spa dos pés","Unhas","Spa dos pés"],"unhas:Plástica dos pés":["Plástica dos pés","Unhas","Plástica dos pés"],"unhas:Podologia":["Podologia","Unhas","Podologia"],"unhas:Reconstrução de unha":["Reconstrução de unha","Unhas","Reconstrução de unha"],"olhar:Maquiagem":["Maquiagem","Estética","Maquiagem"],"olhar:Maquiagem artística":["Maquiagem artística","Estética","Maquiagem artística"],"olhar:Maquiagem para noiva":["Maquiagem para noiva","Estética","Maquiagem para noiva"],"olhar:Design de sobrancelhas":["Design de sobrancelhas","Estética","Design de sobrancelhas"],"olhar:Sobrancelhas com henna":["Sobrancelhas com henna","Estética","Sobrancelhas com henna"],"olhar:Tintura de sobrancelhas":["Tintura de sobrancelhas","Estética","Tintura de sobrancelhas"],"olhar:Brow Lamination":["Brow Lamination","Estética","Brow Lamination"],"olhar:Lash Lifting":["Lash Lifting","Estética","Lash Lifting"],"olhar:Brow Lamination + Lash Lifting":["Brow Lamination + Lash Lifting","Estética","Brow Lamination + Lash Lifting"],"depilacao:Buço":["Buço","Depilação","Buço"],"depilacao:Buço e queixo":["Buço e queixo","Depilação","Buço e queixo"],"depilacao:Costeleta":["Costeleta","Depilação","Costeleta"],"depilacao:Nariz":["Nariz","Depilação","Nariz"],"depilacao:Orelha":["Orelha","Depilação","Orelha"],"depilacao:Rosto com cera (exceto sobrancelhas)":["Rosto com cera (exceto sobrancelhas)","Depilação","Rosto com cera (exceto sobrancelhas)"],"depilacao:Abdômen":["Abdômen","Depilação","Abdômen"],"depilacao:Axila":["Axila","Depilação","Axila"],"depilacao:Braço":["Braço","Depilação","Braço"],"depilacao:Costas":["Costas","Depilação","Costas"],"depilacao:Faixa":["Faixa","Depilação","Faixa"],"depilacao:Nádegas":["Nádegas","Depilação","Nádegas"],"depilacao:Seios":["Seios","Depilação","Seios"],"depilacao:Coxas":["Coxas","Depilação","Coxas"],"depilacao:Meia perna (roll-on)":["Meia perna (roll-on)","Depilação","Meia perna (roll-on)"],"depilacao:Meia perna (linha)":["Meia perna (linha)","Depilação","Meia perna (linha)"],"depilacao:Perna inteira (roll-on)":["Perna inteira (roll-on)","Depilação","Perna inteira (roll-on)"],"depilacao:Perna inteira (linha)":["Perna inteira (linha)","Depilação","Perna inteira (linha)"],"depilacao:Dedos dos pés":["Dedos dos pés","Depilação","Dedos dos pés"],"depilacao:Virilha simples":["Virilha simples","Depilação","Virilha simples"],"depilacao:Virilha completa com extra":["Virilha completa com extra","Depilação","Virilha completa com extra"],"depilacao:Extra":["Extra","Depilação","Extra"],"estetica:Massagem relaxante":["Massagem relaxante","Massagem e pele","Massagem relaxante"],"estetica:Drenagem linfática":["Drenagem linfática","Massagem e pele","Drenagem linfática"],"estetica:Massagem com drenagem":["Massagem com drenagem","Massagem e pele","Massagem com drenagem"],"estetica:Limpeza de Pele Simples":["Limpeza de Pele Simples","Massagem e pele","Limpeza de Pele Simples"],"estetica:Limpeza de Pele Premium":["Limpeza de Pele Premium","Massagem e pele","Limpeza de Pele Premium"],"estetica:Hidratação facial":["Hidratação facial","Massagem e pele","Hidratação facial"],"estetica:Dermaplaning":["Dermaplaning","Massagem e pele","Dermaplaning"],"estetica:Dermaplaning + Limpeza de Pele":["Dermaplaning + Limpeza de Pele","Massagem e pele","Dermaplaning + Limpeza de Pele"],"estetica:Dermaplaning + Limpeza de Pele Premium":["Dermaplaning + Limpeza de Pele Premium","Massagem e pele","Dermaplaning + Limpeza de Pele Premium"],"estetica:Microagulhamento":["Microagulhamento","Massagem e pele","Microagulhamento"],"estetica:Peeling":["Peeling","Massagem e pele","Peeling"]}</script>
+  <dialog class="cal" aria-label="Escolher o dia">
+    <div class="cal-top">
+      <button type="button" data-cal-prev aria-label="Mês anterior"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5M13 8l-8 8 8 8"/></svg></button>
+      <h2 data-cal-title aria-live="polite"></h2>
+      <button type="button" data-cal-next aria-label="Próximo mês"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg></button>
     </div>
-  </div>
-  <section class="order">
-    <div class="order-photo"><picture><source type="image/avif" srcset="assets/img/unhas-francesinha-400.avif 400w, assets/img/unhas-francesinha-640.avif 640w, assets/img/unhas-francesinha-900.avif 900w, assets/img/unhas-francesinha.avif 1280w" sizes="(max-width:1040px) 100vw, 480px"><img src="assets/img/unhas-francesinha-640.webp" srcset="assets/img/unhas-francesinha-640.webp 640w, assets/img/unhas-francesinha.webp 1280w" sizes="(max-width:1040px) 100vw, 480px" width="1280" height="1584" alt="Mãos com francesinha perolada e anel dourado" style="object-position:50% 72%" fetchpriority="high" decoding="async"></picture></div>
-    <div class="services" data-services>
-    <h2>Serviços escolhidos</h2>
-    <ul class="chosen" data-chosen tabindex="-1"></ul>
-    <p class="empty" data-empty>Nenhum serviço ainda. Você também pode contar o que quer na mensagem.</p>
-    <button class="add" type="button" data-add aria-haspopup="dialog">Adicionar um serviço</button>
-    </div>
-    <div class="send" data-send>
-      <button class="btn btn-gold" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg>Enviar pelo WhatsApp</button>
-      <p>O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p>
-    </div>
-  </section>
-</form>
-<dialog class="cal" aria-label="Escolher o dia">
-  <div class="cal-top">
-    <button type="button" data-cal-prev aria-label="Mês anterior"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5M13 8l-8 8 8 8"/></svg></button>
-    <h2 data-cal-title aria-live="polite"></h2>
-    <button type="button" data-cal-next aria-label="Próximo mês"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg></button>
-  </div>
-  <div class="cal-week" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
-  <div class="cal-days" data-cal-days></div>
-  <div class="cal-foot"><button type="button" data-cal-clear>Qualquer dia</button><button type="button" data-cal-close>Fechar</button></div>
-</dialog>
-<dialog class="picker" aria-labelledby="picker-title">
-  <h2 id="picker-title">Qual serviço você quer adicionar?</h2>
-  <nav aria-label="Áreas">
-    <a href="cabelo.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/cabelo-ruivo-ondas-400.avif 400w, assets/img/cabelo-ruivo-ondas-640.avif 640w, assets/img/cabelo-ruivo-ondas-900.avif 900w, assets/img/cabelo-ruivo-ondas.avif 1160w" sizes="200px"><img src="assets/img/cabelo-ruivo-ondas-640.webp" srcset="assets/img/cabelo-ruivo-ondas-640.webp 640w, assets/img/cabelo-ruivo-ondas.webp 1160w" sizes="200px" width="1160" height="1421" alt="" style="object-position:56% 50%" loading="lazy" decoding="async"></picture></span><b>Cabelo</b></a>
+    <div class="cal-week" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+    <div class="cal-days" data-cal-days></div>
+    <div class="cal-foot"><button type="button" data-cal-clear>Qualquer dia</button><button type="button" data-cal-close>Fechar</button></div>
+  </dialog>
+  <dialog class="picker" aria-labelledby="picker-title">
+    <h2 id="picker-title">Qual serviço você quer adicionar?</h2>
+    <nav aria-label="Áreas">
+      <a href="cabelo.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/cabelo-ruivo-ondas-400.avif 400w, assets/img/cabelo-ruivo-ondas-640.avif 640w, assets/img/cabelo-ruivo-ondas-900.avif 900w, assets/img/cabelo-ruivo-ondas.avif 1160w" sizes="200px"><img src="assets/img/cabelo-ruivo-ondas-640.webp" srcset="assets/img/cabelo-ruivo-ondas-640.webp 640w, assets/img/cabelo-ruivo-ondas.webp 1160w" sizes="200px" width="1160" height="1421" alt="" style="object-position:56% 50%" loading="lazy" decoding="async"></picture></span><b>Cabelo</b></a>
     <a href="unhas.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/unhas-vinho-400.avif 400w, assets/img/unhas-vinho-640.avif 640w, assets/img/unhas-vinho-900.avif 900w, assets/img/unhas-vinho.avif 1280w" sizes="200px"><img src="assets/img/unhas-vinho-640.webp" srcset="assets/img/unhas-vinho-640.webp 640w, assets/img/unhas-vinho.webp 1280w" sizes="200px" width="1280" height="1616" alt="" style="object-position:70% 50%" loading="lazy" decoding="async"></picture></span><b>Unhas</b></a>
     <a href="olhar.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/maquiagem-perfil-400.avif 400w, assets/img/maquiagem-perfil-640.avif 640w, assets/img/maquiagem-perfil-900.avif 900w, assets/img/maquiagem-perfil.avif 1106w" sizes="200px"><img src="assets/img/maquiagem-perfil-640.webp" srcset="assets/img/maquiagem-perfil-640.webp 640w, assets/img/maquiagem-perfil.webp 1106w" sizes="200px" width="1106" height="1450" alt="" style="object-position:52% 50%" loading="lazy" decoding="async"></picture></span><b>Estética</b></a>
     <a href="depilacao.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/depilacao-cera-400.avif 400w, assets/img/depilacao-cera-640.avif 640w, assets/img/depilacao-cera-900.avif 900w, assets/img/depilacao-cera.avif 1200w" sizes="200px"><img src="assets/img/depilacao-cera-640.webp" srcset="assets/img/depilacao-cera-640.webp 640w, assets/img/depilacao-cera.webp 1200w" sizes="200px" width="1200" height="1800" alt="" style="object-position:46% 60%" loading="lazy" decoding="async"></picture></span><b>Depilação</b></a>
     <a href="estetica.html"><span class="oval"><picture><source type="image/avif" srcset="assets/img/lavatorio-cuidado-400.avif 400w, assets/img/lavatorio-cuidado-640.avif 640w, assets/img/lavatorio-cuidado-900.avif 900w, assets/img/lavatorio-cuidado.avif 1152w" sizes="200px"><img src="assets/img/lavatorio-cuidado-640.webp" srcset="assets/img/lavatorio-cuidado-640.webp 640w, assets/img/lavatorio-cuidado.webp 1152w" sizes="200px" width="1152" height="2048" alt="" loading="lazy" decoding="async"></picture></span><b>Massagem e pele</b></a>
-  </nav>
-  <button class="picker-close" type="button" data-picker-close>Fechar</button>
-</dialog>
-</main>
-<footer class="foot">
-  <div class="foot-grid">
-    <div class="foot-lead">
-      <h2>Contato</h2>
-      <div class="social">
-        <a class="round" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
-        <a class="round" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg></a>
-        <a class="handle" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener">@vivere.spaconcept</a>
+    </nav>
+    <button class="picker-close" type="button" data-picker-close>Fechar</button>
+  </dialog>
+  </main>
+  <footer class="foot">
+    <div class="foot-grid">
+      <div class="foot-lead">
+        <h2>Contato</h2>
+        <div class="social">
+          <a class="round" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+          <a class="round" href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#whatsapp"/></svg></a>
+          <a class="handle" href="https://www.instagram.com/vivere.spaconcept/" target="_blank" rel="noopener">@vivere.spaconcept</a>
+        </div>
       </div>
+      <section><h2>Horários</h2><div class="hours">
+        <p class="status" data-status hidden></p>
+        <dl><div data-day="1"><dt>Segunda</dt><dd>Fechado</dd></div><div data-day="2"><dt>Terça</dt><dd>08:30 às 18:00</dd></div><div data-day="3"><dt>Quarta</dt><dd>08:30 às 18:00</dd></div><div data-day="4"><dt>Quinta</dt><dd>08:30 às 18:00</dd></div><div data-day="5"><dt>Sexta</dt><dd>08:30 às 18:00</dd></div><div data-day="6"><dt>Sábado</dt><dd>08:00 às 18:00</dd></div><div data-day="0"><dt>Domingo</dt><dd>Fechado</dd></div></dl>
+      </div></section>
+      <section><h2>Endereço</h2>
+        <address>R. Yokoama, 22<br>Vila Palmira, Campo Grande, MS</address>
+        <a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">(67) 99244-1397</a>
+      </section>
+      <nav aria-label="Rodapé"><h2>Páginas</h2><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Estética</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Massagem e pele</a><a href="catalogo.html">Catálogo</a></nav>
     </div>
-    <section><h2>Horários</h2><div class="hours">
-      <p class="status" data-status hidden></p>
-      <dl><div data-day="1"><dt>Segunda</dt><dd>Fechado</dd></div><div data-day="2"><dt>Terça</dt><dd>08:30 às 18:00</dd></div><div data-day="3"><dt>Quarta</dt><dd>08:30 às 18:00</dd></div><div data-day="4"><dt>Quinta</dt><dd>08:30 às 18:00</dd></div><div data-day="5"><dt>Sexta</dt><dd>08:30 às 18:00</dd></div><div data-day="6"><dt>Sábado</dt><dd>08:00 às 18:00</dd></div><div data-day="0"><dt>Domingo</dt><dd>Fechado</dd></div></dl>
-    </div></section>
-    <section><h2>Endereço</h2>
-      <address>R. Yokoama, 22<br>Vila Palmira, Campo Grande, MS</address>
-      <a href="https://www.google.com/maps/search/?api=1&query=Vivere%20spa%20concept%20R.%20Yokoama%20Vila%20Palmira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Abrir no Google Maps</a>
-      <a href="https://wa.me/5567992441397?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Vivere." target="_blank" rel="noopener">(67) 99244-1397</a>
-    </section>
-    <nav aria-label="Rodapé"><h2>Páginas</h2><a href="./">Início</a><a href="cabelo.html">Cabelo</a><a href="unhas.html">Unhas</a><a href="olhar.html">Estética</a><a href="depilacao.html">Depilação</a><a href="estetica.html">Massagem e pele</a><a href="catalogo.html">Catálogo</a></nav>
-  </div>
-  <p class="foot-word" aria-hidden="true">VIVERE</p>
-</footer>
-
-
-</body>
-</html>
+    <p class="foot-word" aria-hidden="true">VIVERE</p>
+  </footer>
+  
+  
+  </body>
+  </html>
+  
