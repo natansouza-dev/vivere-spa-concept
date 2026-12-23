@@ -92,8 +92,7 @@ export const services = [
   {
     slug: "olhar",
     teaser: "Maquiagem, sobrancelhas e cílios",
-    title: "Maquiagem e sobrancelhas",
-    menu: "Maquiagem",
+    title: "Estética",
     summary: "Maquiagem, sobrancelhas e cílios.",
     tagline: "Realce sua beleza em cada detalhe.",
     image: { file: "maquiagem-perfil", alt: "Maquiagem com olho esfumado e cabelo preso de lado", pos: "52% 50%" },
@@ -157,8 +156,7 @@ export const services = [
   {
     slug: "estetica",
     teaser: "Massagem, drenagem e cuidados com a pele",
-    title: "Estética e massagem",
-    menu: "Estética",
+    title: "Massagem e pele",
     summary: "Cuidados faciais e corporais.",
     image: { file: "lavatorio-cuidado", alt: "Cliente de olhos fechados recebendo massagem no couro cabeludo" },
     video: "lavatorio-cuidado",

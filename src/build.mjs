@@ -232,7 +232,7 @@ page({
   <figure class="chat">
     <figcaption>Exemplo do pedido que chega no WhatsApp</figcaption>
     <p>Olá! Gostaria de agendar um horário na Vivere.</p>
-    <p><b>Serviços</b><br>Unhas: Spa dos pés (R$ 55)<br>Estética: Massagem relaxante (R$ 120)</p>
+    <p><b>Serviços</b><br>Unhas: Spa dos pés (R$ 55)<br>Massagem e pele: Massagem relaxante (R$ 120)</p>
     <p><b>Total: R$ 175</b><br>Período: Tarde</p>
   </figure>
 </section>
@@ -288,7 +288,7 @@ ${looks.some((l) => l.area === s.slug) ? `<section class="teaser">
 });
 
 /* ---------- Catalog ---------- */
-const areas = [["todos", "Todos"], ["cabelo", "Cabelo"], ["unhas", "Unhas"], ["olhar", "Maquiagem e sobrancelhas"]];
+const areas = [["todos", "Todos"], ["cabelo", "Cabelo"], ["unhas", "Unhas"], ["olhar", "Estética"]];
 page({
   slug: "catalogo",
   title: "Catálogo de trabalhos | Vivere Spa Concept",

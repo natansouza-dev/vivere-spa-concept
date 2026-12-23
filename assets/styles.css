@@ -96,7 +96,7 @@ address{font-style:normal}
 .stand .label{font-size:clamp(1.25rem,2vw,2.1rem)}
 /* Side labels scale with their mirror, so the longest word stays inside the rim */
 .stand{container-type:inline-size}
-.stand:not(.s1) .label{font-size:clamp(.8125rem,14.5cqw,2.1rem);padding:0 0 26%}
+.stand:not(.s1) .label{font-size:clamp(1rem,14.5cqw,2.1rem);padding:0 0 26%}
 .stand.s1 .label{font-size:clamp(1.8rem,3.2vw,3.4rem);padding-bottom:20%}
 .stand:hover img,.panel:hover img{transform:scale(1.045)}
 .s2 .mirror,.s2 .glass,.s2 img{transition-delay:.55s}
