@@ -70,14 +70,14 @@ function buildSite(lang) {
         <dl>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<div data-day="${d}"><dt>${dayNames[d]}</dt><dd>${b.hours[d] ? hourRange(b.hours[d]) : t("Fechado")}</dd></div>`).join("")}</dl>
       </div>`;
 
-  const priceList = new Map(services.flatMap((s) => s.groups.flatMap(([, items]) => items.map((i) => [i[2].pt, i]))));
+  const priceList = new Map(services.flatMap((s) => s.groups.flatMap(([, items]) => items.map(([name, price, o]) => [o.pt, { id: `${s.slug}:${o.pt}`, name, area: s.menu ?? s.title, price, from: !!o.from }]))));
   const lookServices = (l) => l.services.map((name) => {
     const found = priceList.get(name);
     if (!found) throw new Error(`Unknown service "${name}" in look "${l.title}"`);
-    const [label, price, o] = found;
-    return `${label}|${o.from ? `${t("desde")} ` : ""}${money(price)}`;
-  }).join(";");
-  const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-note="${l.note}" data-services="${lookServices(l)}" data-full="${root}assets/img/${l.file}.webp" data-ratio="${(sizes[l.file][0] / sizes[l.file][1]).toFixed(4)}"${l.video ? ` data-video="${root}assets/video/${l.video}.mp4"` : ""}>
+    return found;
+  });
+  const attr = (value) => JSON.stringify(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const lookButton = (l, width) => `<button class="look" type="button" data-area="${l.area}" data-title="${l.title}" data-note="${l.note}" data-services="${attr(lookServices(l))}" data-full="${root}assets/img/${l.file}.webp" data-ratio="${(sizes[l.file][0] / sizes[l.file][1]).toFixed(4)}"${l.video ? ` data-video="${root}assets/video/${l.video}.mp4"` : ""}>
         ${l.video ? clip(l.video, "", { width }) : img({ file: l.file, alt: "" }, { width })}
         <span>${l.title}</span>
       </button>`;
@@ -94,8 +94,8 @@ function buildSite(lang) {
         <h2 data-lb-title></h2>
         <p class="lb-note" data-lb-note></p>
         <div class="lb-services">
-          <header><h3>${t("Serviços relacionados")}</h3><a class="lb-prices" data-lb-prices>${t("Ver todos")}</a></header>
-          <dl data-lb-services></dl>
+          <header><h3>${t("Serviços relacionados")}</h3><a class="lb-prices" data-lb-prices></a></header>
+          <ul data-lb-services></ul>
         </div>
         <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">${t("Quero um parecido")}</a>
         <button class="lb-close" type="button" data-close aria-label="${t("Fechar")}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button>
@@ -392,7 +392,7 @@ function buildSite(lang) {
       </div>
     </section>
   </form>
-  <script type="application/json" id="service-names">${JSON.stringify(Object.fromEntries(services.flatMap((s) => s.groups.flatMap(([, items]) => items.map(([name, , o]) => [`${s.slug}:${o.pt}`, [name, s.menu ?? s.title, o.pt]])))))}</script>
+  <script type="application/json" id="service-names">${JSON.stringify(Object.fromEntries(services.flatMap((s) => s.groups.flatMap(([, items]) => items.map(([name, , o]) => [`${s.slug}:${o.pt}`, [name, s.menu ?? s.title]])))))}</script>
   <dialog class="cal" aria-label="${t("Escolher o dia")}">
     <div class="cal-top">
       <button type="button" data-cal-prev aria-label="${t("Mês anterior")}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5M13 8l-8 8 8 8"/></svg></button>
@@ -402,6 +402,12 @@ function buildSite(lang) {
     <div class="cal-week" aria-hidden="true">${dayNames.map((d) => `<span>${d.slice(0, 3)}</span>`).join("")}</div>
     <div class="cal-days" data-cal-days></div>
     <div class="cal-foot"><button type="button" data-cal-clear>${t("Qualquer dia")}</button><button type="button" data-cal-close>${t("Fechar")}</button></div>
+  </dialog>
+  <dialog class="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">${t("Você ainda não escolheu um serviço")}</h2>
+    <p>${t("Escolha pelo menos um para o spa já saber o que você quer fazer.")}</p>
+    <button class="btn btn-gold" type="button" data-confirm-choose>${t("Escolher serviço")}</button>
+    <button class="btn btn-line" type="button" data-confirm-send>${t("Enviar assim mesmo")}</button>
   </dialog>
   <dialog class="picker" aria-labelledby="picker-title">
     <h2 id="picker-title">${t("Qual serviço você quer adicionar?")}</h2>

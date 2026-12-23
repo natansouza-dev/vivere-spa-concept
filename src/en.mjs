@@ -236,7 +236,6 @@ export const en = {
   "Fechado": "Closed",
   "Fechar": "Close",
   "a partir de": "from",
-  "desde": "from",
   "Olá! Gostaria de agendar um horário na Vivere.": "Hello! I would like to book an appointment at Vivere.",
 
   // Photo viewer
@@ -245,7 +244,6 @@ export const en = {
   "Próxima foto": "Next photo",
   "Serviços relacionados": "Related services",
   "Quero um parecido": "I want this look",
-  "Ver todos": "See all",
   "Antes": "Before",
   "Depois": "After",
   "Arraste para comparar o antes e o depois": "Drag to compare before and after",
@@ -319,6 +317,10 @@ export const en = {
   "Mês anterior": "Previous month",
   "Próximo mês": "Next month",
   "Qualquer dia": "Any day",
+  "Você ainda não escolheu um serviço": "You have not chosen a service yet",
+  "Escolha pelo menos um para o spa já saber o que você quer fazer.": "Choose at least one, so the spa knows what you would like to have done.",
+  "Escolher serviço": "Choose a service",
+  "Enviar assim mesmo": "Send anyway",
   "Qual serviço você quer adicionar?": "Which service would you like to add?",
   "Áreas": "Areas",
 };

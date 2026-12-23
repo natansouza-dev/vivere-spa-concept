@@ -8,7 +8,7 @@
   const locale = english ? "en-US" : "pt-BR";
   // Every text the script writes. The rest of the copy comes ready in the page.
   const copy = english ? {
-    from: "from ",
+    from: "from ", since: "from ", seeAll: "See all", goOn: "Continue",
     count: (n) => (n === 1 ? "1 service" : `${n} services`),
     add: "Add a service", addMore: "Add another service", remove: "Remove",
     openMenu: "Open menu", closeMenu: "Close menu",
@@ -19,7 +19,7 @@
     services: "Services", total: "Total", day: "Day", period: "Time of day", note: "Message",
     periods: { any: "Any time", morning: "Morning", afternoon: "Afternoon" },
   } : {
-    from: "a partir de ",
+    from: "a partir de ", since: "desde ", seeAll: "Ver todos", goOn: "Continuar",
     count: (n) => (n === 1 ? "1 serviço" : `${n} serviços`),
     add: "Adicionar um serviço", addMore: "Adicionar outro serviço", remove: "Tirar",
     openMenu: "Abrir menu", closeMenu: "Fechar menu",
@@ -50,13 +50,24 @@
     return `${list.some((s) => s.from) ? copy.from : ""}${money(sum)}`;
   };
   // Selections store the name in the language they were made in. The booking page carries all
-  // names in its own language, plus the Portuguese one: { id: [name, area, portuguese] }.
+  // names in its own language: { id: [name, area] }.
   const names = JSON.parse($("#service-names")?.textContent ?? "{}");
   const nameOf = (s) => names[s.id]?.[0] ?? s.name;
+  // The chosen services as lines of a WhatsApp message. An id is "area:Portuguese name", so
+  // requests in English also carry the name the staff knows.
+  const orderLines = (list) => {
+    if (!list.length) return [];
+    const label = (s) => {
+      const portuguese = s.id?.slice(s.id.indexOf(":") + 1) ?? s.name;
+      return nameOf(s) === portuguese ? portuguese : `${nameOf(s)} / ${portuguese}`;
+    };
+    return ["", `${copy.services}:`, ...list.map((s) => `- ${names[s.id]?.[1] ?? s.area}: ${label(s)} (${s.from ? copy.from : ""}${money(s.price)})`), `${copy.total}: ${total(list)}`];
+  };
+  let refreshViewer = () => {};
 
   function render() {
     const list = load();
-    $$(".svc").forEach((b) => b.setAttribute("aria-pressed", list.some((s) => s.id === b.dataset.id)));
+    $$("[data-id]").forEach((b) => b.setAttribute("aria-pressed", list.some((s) => s.id === b.dataset.id)));
     // The page mirror glows a little brighter with each service chosen here.
     const here = $$(".svc[aria-pressed=true]").length;
     document.body.style.setProperty("--lit", Math.min(here, 5));
@@ -66,6 +77,7 @@
       $("[data-tray-text]").textContent = `${copy.count(list.length)}, ${total(list)}`;
       document.body.classList.toggle("has-tray", !!list.length);
     }
+    refreshViewer(list);
     const chosen = $("[data-chosen]");
     if (chosen) {
       $("[data-add]").textContent = list.length ? copy.addMore : copy.add;
@@ -94,7 +106,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    const b = e.target.closest(".svc");
+    const b = e.target.closest("[data-id]");
     if (!b) return;
     const { id, name, area, price } = b.dataset;
     const list = load();
@@ -268,7 +280,7 @@
     let current = null;
     const show = (look) => {
       current = look;
-      const { full, title, area, ratio, note, services } = look.dataset;
+      const { full, title, ratio, note, services } = look.dataset;
       box.style.setProperty("--ratio", ratio);
       const video = clipsAllowed && look.dataset.video;
       const media = document.createElement(video ? "video" : "img");
@@ -280,14 +292,27 @@
       $("[data-stage]").replaceChildren(media);
       $("[data-lb-title]").textContent = title;
       $("[data-lb-note]").textContent = note;
-      $("[data-lb-services]").replaceChildren(...services.split(";").map((s) => {
-        const row = document.createElement("div");
-        row.append(...s.split("|").map((text, i) => Object.assign(document.createElement(i ? "dd" : "dt"), { textContent: text })));
+      $("[data-lb-services]").replaceChildren(...JSON.parse(services).map(({ id, name, area: group, price, from }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        Object.assign(button.dataset, { id, name, area: group, price }, from && { from: "" });
+        button.append(...["", name, `${from ? copy.since : ""}${money(price)}`].map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+        button.firstChild.className = "tick";
+        const row = document.createElement("li");
+        row.append(button);
         return row;
       }));
       box.scrollTop = 0;
-      $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(copy.want(title))}`;
-      $("[data-lb-prices]").href = `${area}.html`;
+      render();
+    };
+    // Services tapped here join the order, so both ways out of the viewer must include them.
+    refreshViewer = (list) => {
+      if (!current) return;
+      const { title, area } = current.dataset;
+      $("[data-lb-ask]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent([copy.want(title), ...orderLines(list)].join("\n"))}`;
+      const link = $("[data-lb-prices]");
+      link.href = list.length ? "agendar.html" : `${area}.html`;
+      link.textContent = list.length ? `${copy.goOn} (${list.length})` : copy.seeAll;
     };
     const step = (n) => {
       const list = looks.filter((l) => !l.hidden);
@@ -423,21 +448,25 @@
     });
     // A saved day may have passed since the visitor chose it.
     setDay(canPick(dayInput.value) ? dayInput.value : "");
-    // Requests in English also carry the Portuguese name, so the staff finds the service.
-    const bilingual = (s) => {
-      const [name, , portuguese] = names[s.id] ?? [s.name, s.area, s.name];
-      return name === portuguese ? name : `${name} / ${portuguese}`;
-    };
+    // A request with no service and no message says nothing useful, so ask before sending it.
+    const confirm = $(".confirm");
+    let sendAnyway = false;
+    $("[data-confirm-choose]").addEventListener("click", () => { confirm.close(); picker.showModal(); });
+    $("[data-confirm-send]").addEventListener("click", () => {
+      confirm.close();
+      sendAnyway = true;
+      form.requestSubmit();
+    });
+    confirm.addEventListener("click", (e) => { if (e.target === confirm) confirm.close(); });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       if (!f.name.trim()) { err.hidden = false; form.elements.name.focus(); return; }
       const list = load();
+      if (!list.length && !f.note.trim() && !sendAnyway) { confirm.showModal(); return; }
+      sendAnyway = false;
       const lines = [copy.hello(f.name.trim())];
-      if (list.length) {
-        lines.push("", `${copy.services}:`, ...list.map((s) => `- ${names[s.id]?.[1] ?? s.area}: ${bilingual(s)} (${s.from ? copy.from : ""}${money(s.price)})`), `${copy.total}: ${total(list)}`);
-      }
-      lines.push("");
+      lines.push(...orderLines(list), "");
       if (f.day) {
         const date = f.day.split("-").reverse().join("/");
         // Day and month swap places in English, so the day is also written out.
