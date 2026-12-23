@@ -227,10 +227,14 @@
       const heights = columns.map((c) => c.height);
       return { columns, stretch: Math.max(...heights) / Math.min(...heights) };
     };
-    // On wide screens, use three columns when four would crop the photos too much.
-    const options = (narrow.matches ? [2] : [4, 3]).map(arrange);
+    // On wide screens, use three or five columns when four would crop the photos too much.
+    const options = (narrow.matches ? [2] : [4, 3, 5]).map(arrange);
     const best = options.find((o) => o.stretch < 1.25) ?? options.reduce((a, b) => (b.stretch < a.stretch ? b : a));
-    visible.forEach((l) => l.style.setProperty("--r", ratio(l)));
+    // When the columns are still far apart, meet halfway: long ones shrink, short ones grow.
+    const mean = best.columns.reduce((t, c) => t + c.height, 0) / best.columns.length;
+    best.columns.forEach((c) => c.items.forEach((l) => {
+      l.style.setProperty("--r", ratio(l) * (best.stretch < 1.25 ? 1 : mean / c.height));
+    }));
     grid.classList.add("is-aligned");
     grid.replaceChildren(...best.columns.map((c) => {
       const el = document.createElement("div");

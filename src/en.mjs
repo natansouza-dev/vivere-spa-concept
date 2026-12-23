@@ -188,6 +188,12 @@ export const en = {
   "Preto com brilho, em unhas curtas de formato quadrado.": "Shimmering black on short, square nails.",
   "Loiro claro com ondas": "Light blonde waves",
   "Loiro claro a partir da raiz esfumada, com ondas soltas.": "Light blonde from a smudged root, with loose waves.",
+  "Francesinha com strass": "French tips with crystals",
+  "Base rosada, ponta branca e strass espalhado por todas as unhas.": "Pink base, white tips and crystals scattered over every nail.",
+  "Francesinha e prata com brilho": "French tips and silver glitter",
+  "Francesinha com pedrinhas na base da unha, combinada com prata cintilante.": "French tips with small crystals at the base of the nail, paired with sparkling silver.",
+  "Sobrancelha marcada": "Defined brow",
+  "Desenho definido, com fios escuros penteados e contorno limpo.": "A defined shape, with dark brushed hairs and a clean outline.",
 
   // Photo descriptions
   "Cabelo ruivo iluminado com ondas largas": "Highlighted copper hair with wide waves",
