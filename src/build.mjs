@@ -94,13 +94,12 @@ function buildSite(lang) {
         <h2 data-lb-title></h2>
         <p class="lb-note" data-lb-note></p>
         <div class="lb-services">
-          <h3>${t("Serviços relacionados")}</h3>
+          <header><h3>${t("Serviços relacionados")}</h3><a class="lb-prices" data-lb-prices>${t("Ver todos")}</a></header>
           <dl data-lb-services></dl>
         </div>
         <a class="btn btn-gold" data-lb-ask target="_blank" rel="noopener">${t("Quero um parecido")}</a>
-        <a class="lb-prices" data-lb-prices>${t("Ver todos os preços")}</a>
+        <button class="lb-close" type="button" data-close aria-label="${t("Fechar")}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button>
       </div>
-      <button class="lb-close" type="button" data-close aria-label="${t("Fechar")}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24"/></svg></button>
     </div>
   </dialog>`;
   const beforeAfter = `<div class="ba" style="--x:50%">

@@ -184,7 +184,8 @@ address{font-style:normal}
 .lb-copy h2{font-size:2.375rem}
 .lb-note{margin:0;font-size:1.125rem;line-height:1.5;color:#ead9c9}
 .lb-services{width:100%;margin-block:10px}
-.lb-services h3{margin:0 0 6px;font:500 1rem/1.4 var(--body);color:var(--gold)}
+.lb-services header{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:nowrap}
+.lb-services h3{margin:0;font:500 1rem/1.4 var(--body);color:var(--gold)}
 .lb-services dl{margin:0}
 .lb-services dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid #e6c59433;line-height:1.3}
 .lb-services dd{margin:0;flex:none;max-width:9.5em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
@@ -197,13 +198,49 @@ address{font-style:normal}
 .lb-close{position:absolute;top:18px;right:18px;z-index:1;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid #e6c594aa;border-radius:50%;background:#1d0e07b8;color:var(--gold);cursor:pointer;transition:background .3s,color .3s}
 .lb-close svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;transition:transform .4s}
 @media (hover:hover){.lb-close:hover{background:var(--gold);color:var(--ink)}.lb-close:hover svg{transform:rotate(90deg)}}
+
+/* Tablets and phones: nothing sits on the photo. The arrows flank the main button, near the thumb */
 @media (max-width:1100px){
-  .lightbox{--copy:300px;--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 48px))}
-  .lb-photo{position:relative}
-  .lb-arrow{position:absolute;width:52px;height:52px;margin-top:-26px}
-  .lb-arrow[data-prev]{left:12px}
-  .lb-arrow[data-next]{right:12px}
-  .lb-copy{padding-inline:28px}
+  .lightbox{--copy:340px;--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 48px));--edge:24px;--size:52px}
+  .lb-copy{padding:76px var(--edge) 96px}
+  .lb-arrow,.lb-copy .btn{position:absolute;top:auto;bottom:24px;margin:0;height:var(--size);min-height:0}
+  .lb-arrow{width:var(--size)}
+  .lb-arrow[data-prev]{left:calc(var(--w) + var(--edge))}
+  .lb-arrow[data-next]{right:var(--edge)}
+  .lb-copy .btn{left:calc(var(--w) + var(--edge) + var(--size) + 10px);right:calc(var(--edge) + var(--size) + 10px);padding:0 6px;white-space:nowrap}
+}
+/* Phones in landscape */
+@media (max-width:1100px) and (max-height:500px){
+  .lightbox{--copy:310px;--edge:18px;--size:46px;--h:calc(var(--vh) - 20px)}
+  .lb-copy{justify-content:flex-start;gap:6px;padding:10px var(--edge) 70px}
+  .lb-copy h2{display:flex;align-items:center;min-height:46px;padding-right:56px;font-size:1.375rem}
+  .lb-note{display:none}
+  .lb-services{margin-block:4px 0}
+  .lb-services dl div{padding:6px 0}
+  .lb-arrow,.lb-copy .btn{bottom:14px}
+  .lb-close{top:10px;right:10px;width:46px;height:46px}
+}
+/* Phones and small tablets, upright. The controls stay at the bottom of the screen, and the photo
+   takes the height left by the text, whole, over a blurred copy of itself. Nothing needs scrolling. */
+@media (max-width:820px) and (min-height:501px),(max-width:559px){
+  .lightbox{--w:min(calc(100vw - 24px),600px);--bar:min(calc(100vw - 24px),440px);--side:calc(50vw - var(--bar)/2);padding:8px 0 78px}
+  .lb-card{display:flex;flex-direction:column;width:var(--w);max-height:calc(var(--vh) - 86px);border-radius:24px}
+  .lb-photo{display:contents}
+  .lb-stage{position:relative;flex:0 1 calc(var(--w)/var(--ratio));height:auto;min-height:200px;border-radius:24px 24px 0 0}
+  .lb-stage::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(24px) brightness(.5)}
+  .lb-stage :is(img,video){position:absolute;inset:0;object-fit:contain}
+  .lb-copy{position:relative;flex:none;gap:0;padding:10px 18px 8px}
+  .lb-copy h2{display:flex;align-items:center;min-height:52px;padding-right:60px;font-size:clamp(1.45rem,3.4vh,1.75rem)}
+  .lb-note{display:none}
+  .lb-services{margin:0}
+  .lb-prices{min-height:44px;margin-block:-2px}
+  .lb-services dl div{gap:10px;padding:6px 0}
+  .lb-services dl div:last-child{border:0}
+  .lb-close{top:10px;right:12px}
+  .lb-arrow,.lb-copy .btn{position:fixed;z-index:2;top:calc(var(--vh) - 65px);bottom:auto}
+  .lb-arrow[data-prev]{left:var(--side)}
+  .lb-arrow[data-next]{right:var(--side)}
+  .lb-copy .btn{left:calc(var(--side) + var(--size) + 10px);right:calc(var(--side) + var(--size) + 10px)}
 }
 
 /* Opening hours */
@@ -452,17 +489,6 @@ address{font-style:normal}
   .cat-grid.is-aligned,.is-aligned>div{gap:10px}
   .cat-grid .look{margin-bottom:10px;border-radius:14px;font-size:1rem}
   .look span{padding:12px}
-  .lightbox{--h:calc(var(--vh) - 370px);--w:min(calc(100vw - 24px),max(270px,calc(var(--h)*var(--ratio))))}
-  .lb-card{grid-template-columns:var(--w);border-radius:24px}
-  .lb-stage{border-radius:24px 24px 0 0}
-  .lb-copy{gap:8px;padding:18px 18px 10px}
-  .lb-note{display:none}
-  .lb-copy .btn{order:1}.lb-services{order:2;margin-block:6px 0}.lb-prices{order:3}
-  .lb-services dl div{gap:10px;padding:7px 0}
-  .lb-copy h2{font-size:clamp(1.45rem,3.4vh,1.75rem)}
-  .lb-copy .btn{width:100%;padding-inline:8px;white-space:nowrap}
-  .lb-prices{align-self:center}
-  .lb-close{top:12px;right:12px}
   .foot-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.foot nav h2{grid-column:1/-1}
   .foot-word{font-size:25vw}
@@ -524,15 +550,6 @@ address{font-style:normal}
   .studio-mirror .mirror{width:min(100%,168px,calc((100vh - 110px)*.526));width:min(100%,168px,calc((100svh - 110px)*.526))}
   .tray{min-height:0;padding-block:6px max(6px,env(safe-area-inset-bottom))}
   .tray b{min-height:48px}
-  .lightbox{--copy:300px;--h:calc(var(--vh) - 20px);--w:min(calc(var(--h)*var(--ratio)),calc(100vw - var(--copy) - 32px))}
-  .lb-card{grid-template-columns:var(--w) var(--copy)}
-  .lb-stage{border-radius:24px 0 0 24px}
-  .lb-copy{gap:6px;padding:16px 20px 6px}
-  .lb-copy h2{padding-right:52px;font-size:1.375rem}
-  .lb-note{display:none}
-  .lb-services{margin-block:2px}.lb-services h3{margin:0}
-  .lb-services dl div{padding:4px 0}
-  .lb-close{top:10px;right:10px}
   .cal{padding:10px 18px 4px}
   .cal-week{margin:4px 0 0}
   .cal-days{grid-auto-rows:44px;min-height:0}

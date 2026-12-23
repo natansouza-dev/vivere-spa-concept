@@ -245,7 +245,7 @@ export const en = {
   "Próxima foto": "Next photo",
   "Serviços relacionados": "Related services",
   "Quero um parecido": "I want this look",
-  "Ver todos os preços": "See all prices",
+  "Ver todos": "See all",
   "Antes": "Before",
   "Depois": "After",
   "Arraste para comparar o antes e o depois": "Drag to compare before and after",
